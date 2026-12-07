@@ -1,6 +1,6 @@
 <div align="right">
 
-[English](README.md) · **Español (España)**
+[English](README.md) · [Español (España)](README.es-ES.md)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 Sin acceso a internet · No lee el registro de llamadas · Sin publicidad · Sin suscripciones · Software libre (GPL-3.0)
 
-[Web oficial](https://vetoring.app/) · [Política de privacidad](PRIVACY.md) · [Privacidad en la web](https://vetoring.app/privacy) · [Licencia GPL-3.0](LICENSE)
+[Web oficial](https://vetoring.app/) · [Política de privacidad](PRIVACY.md) · [Privacidad en la web](https://vetoring.app/privacy) · [Licencia GPL-3.0](LICENSE) · [Traducir en Weblate](https://hosted.weblate.org/projects/vetoring/)
 
 </div>
 
@@ -92,7 +92,9 @@ Si no existe `keystore.properties` en la raíz, Gradle compila igualmente artefa
 
 ## Traducciones y colaboración
 
-Las traducciones comunitarias son bienvenidas. El proyecto está preparado para **Weblate** o mediante *Pull Requests* (consulta la guía de configuración y revisión en [`docs/WEBLATE.md`](docs/WEBLATE.md)):
+[![Estado de traducción](https://hosted.weblate.org/widget/vetoring/vetoring-app/svg-badge.svg)](https://hosted.weblate.org/projects/vetoring/)
+
+Las traducciones comunitarias son bienvenidas. VetoRing utiliza [**Hosted Weblate**](https://hosted.weblate.org/projects/vetoring/) para su localización continua (consulta la guía de configuración y revisión en [`docs/WEBLATE.md`](docs/WEBLATE.md)):
 
 - **Textos de la app:** `app/src/main/res/values/strings.xml` (base en inglés), `app/src/main/res/values-<idioma>/strings.xml` y `app/src/main/res/xml/locales_config.xml`.
 - **Metadatos de tienda:** `fastlane/metadata/android/<idioma>/` (`title.txt`, `short_description.txt`, `full_description.txt`, `changelogs/`).

@@ -61,8 +61,8 @@ When creating the project on Weblate (for example on Hosted Weblate under GNU GP
 - **Template for new translations:** `README.md`
 - **File format parameters:** Enable **Deduplicate identical strings** (`markdown_merge_duplicates = True`) so table/caption structures remain stable across updates.
 
-### Optional `.weblate` file for `wlc` CLI
-Once the project is live on a Weblate server, you can add a `.weblate` file at the repository root pointing `wlc` to your live URL:
+### `.weblate` file for `wlc` CLI
+The repository root includes `.weblate` pointing `wlc` to the live project (`https://hosted.weblate.org/projects/vetoring/`):
 
 ```ini
 [weblate]

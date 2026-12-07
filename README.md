@@ -1,6 +1,6 @@
 <div align="right">
 
-**English** · [Español (España)](README.es-ES.md)
+[English](README.md) · [Español (España)](README.es-ES.md)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 No internet access · Never reads your system call log · No ads · No subscriptions · Free & Open Source (GPL-3.0)
 
-[Official Website](https://vetoring.app/) · [Privacy Policy](PRIVACY.md) · [Web Privacy Policy](https://vetoring.app/privacy) · [GPL-3.0 License](LICENSE)
+[Official Website](https://vetoring.app/) · [Privacy Policy](PRIVACY.md) · [Web Privacy Policy](https://vetoring.app/privacy) · [GPL-3.0 License](LICENSE) · [Translate on Weblate](https://hosted.weblate.org/projects/vetoring/)
 
 </div>
 
@@ -92,7 +92,9 @@ If `keystore.properties` is not present in the root directory, Gradle still buil
 
 ## Translations & Contributing
 
-Community translations are welcome! VetoRing is pre-configured for **Weblate** or pull requests (see [`docs/WEBLATE.md`](docs/WEBLATE.md) for component setup and validation):
+[![Translation Status](https://hosted.weblate.org/widget/vetoring/vetoring-app/svg-badge.svg)](https://hosted.weblate.org/projects/vetoring/)
+
+Community translations are welcome! VetoRing uses [**Hosted Weblate**](https://hosted.weblate.org/projects/vetoring/) for continuous localization (see [`docs/WEBLATE.md`](docs/WEBLATE.md) for component setup and validation):
 
 - **App UI strings:** `app/src/main/res/values/strings.xml` (English source), `app/src/main/res/values-<lang>/strings.xml`, and `app/src/main/res/xml/locales_config.xml`.
 - **Store metadata:** `fastlane/metadata/android/<locale>/` (`title.txt`, `short_description.txt`, `full_description.txt`, `changelogs/`).
