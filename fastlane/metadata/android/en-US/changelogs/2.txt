@@ -1,0 +1,6 @@
+Initial 1.0.0 release:
+- Global & per-SIM/eSIM call screening (SIM 1, SIM 2, eSIM profiles)
+- Block hidden numbers, blacklist, or all calls with Contact/Whitelist & repeat-call exceptions
+- Multiple schedules per profile + built-in rule simulator
+- Local call history with search, filters, quick list actions & configurable retention
+- Local JSON backup/restore & Material 3 Expressive UI (Light/Dark + optional Dynamic Color)

@@ -1,0 +1,6 @@
+Lanzamiento inicial 1.0.0:
+- Filtrado Global o independiente por SIM / eSIM (SIM 1, SIM 2 y perfiles eSIM)
+- Bloqueo de ocultos, Lista negra o todas las llamadas, con excepciones y llamada repetida
+- Horarios múltiples por perfil y simulador de reglas integrado
+- Historial local con búsqueda, filtros, acciones rápidas y retención configurable
+- Copia de seguridad local JSON e interfaz Material 3 Expressive (Claro/Oscuro + Dynamic Color)

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.VetoRing" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/vr_bg_oled</item>
+        <item name="android:statusBarColor">@color/vr_bg_oled</item>
+        <item name="android:navigationBarColor">@color/vr_bg_oled</item>
+    </style>
+</resources>

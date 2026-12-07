@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Superficies Dark / Braun OLED (tema principal) -->
+    <color name="vr_bg_oled">#0A0C10</color>
+    <color name="vr_surface_card">#171A21</color>
+    <color name="vr_surface_elevated">#1E222B</color>
+    <color name="vr_border_subtle">#282D39</color>
+
+    <!-- Tipografía / Tinta Dark -->
+    <color name="vr_text_primary">#E4E7ED</color>
+    <color name="vr_text_secondary">#8E96A6</color>
+    <color name="vr_text_muted">#5B6270</color>
+
+    <!-- Superficies y Tinta Light (tema claro opcional) -->
+    <color name="vr_light_bg">#F5F6F8</color>
+    <color name="vr_light_surface">#FFFFFF</color>
+    <color name="vr_light_border">#DCE1E9</color>
+    <color name="vr_light_text_primary">#171A21</color>
+    <color name="vr_light_text_secondary">#5A6272</color>
+
+    <!-- Color de Marca / Veto (Acento principal) -->
+    <color name="vr_veto_coral">#FF7348</color>
+    <color name="vr_veto_coral_light_text">#D94E22</color>
+    <color name="vr_veto_coral_container">#2A1B1A</color>
+
+    <!-- Estados Semánticos de Llamadas y Reglas -->
+    <color name="vr_allow_mint">#6FE3B5</color>
+    <color name="vr_allow_mint_container">#142923</color>
+    <color name="vr_warn_amber">#F5B749</color>
+    <color name="vr_warn_amber_container">#292214</color>
+    <color name="vr_danger_red">#E5484D</color>
+
+    <!-- Identificadores de SIM Independientes -->
+    <color name="vr_sim1_cyan">#5AC8FA</color>
+    <color name="vr_sim2_violet">#A78BFA</color>
+</resources>

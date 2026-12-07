@@ -1,0 +1,31 @@
+VetoRing es un bloqueador y filtro de llamadas para Android 100 % offline y de código abierto (GPL-3.0), diseñado con Material 3 Expressive y privacidad estricta desde la base.
+
+Utiliza la API oficial CallScreeningService de Android para que sigas usando tu app de Teléfono habitual sin cambios mientras VetoRing filtra en segundo plano, sin solicitar jamás permiso de INTERNET ni de READ_CALL_LOG.
+
+Funciones principales:
+
+• Filtrado Global o independiente por SIM / eSIM
+Aplica reglas unificadas en todo el teléfono o configura reglas, acciones de veto, excepciones de llamada repetida y horarios independientes para SIM 1, SIM 2 y tus perfiles eSIM.
+
+• Bloqueo flexible y excepciones inteligentes
+Bloquea números ocultos/privados, Lista negra o todas las llamadas permitiendo excepciones para tus Contactos, Lista blanca y llamadas repetidas urgentes (por ejemplo, N intentos dentro de una ventana MM:SS).
+
+• Horarios múltiples por perfil
+Crea distintas franjas activas por días de la semana y horas (incluidos turnos nocturnos) para Global o para cada SIM/eSIM por separado.
+
+• Listas con comodines y sin conflictos
+Gestiona Lista negra y Lista blanca con coincidencia exacta, prefijo, sufijo, contiene o comodín (*), importando desde Contactos o desde el historial con bloqueo de duplicados contradictorios.
+
+• Simulador de reglas e Historial local
+Prueba cualquier número, SIM, contacto, llamada repetida, día y hora antes de guardar tus reglas. Consulta el historial local con búsqueda al instante, filtros por resultado o SIM, acciones rápidas (+ Lista blanca / + Lista negra) y retención automática configurable (7 días a Ilimitado).
+
+• Copia de seguridad local JSON e interfaz Material 3 Expressive
+Exporta y restaura reglas, horarios y listas en un archivo JSON local mediante el selector del sistema, sin nube. Se adapta automáticamente a modo Claro y Oscuro con VetoRing Coral o colores dinámicos Material You opcionales.
+
+Permisos mínimos bajo demanda:
+- Obligatorio: rol del sistema para identificador de llamadas y spam (ROLE_CALL_SCREENING).
+- Opcionales (solo si activas cada función): Estado/números de SIM (reglas por SIM), Contactos («No bloquear a mis contactos» / importar), Notificaciones (avisos discretos al vetar).
+- Nunca solicitados: INTERNET, READ_CALL_LOG, cuentas, anuncios ni analíticas.
+
+Web oficial: https://vetoring.app/
+Contacto y soporte: hello@velkipo.dev

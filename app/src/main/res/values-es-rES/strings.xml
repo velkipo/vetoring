@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Identidad de la app (no traducir) -->
+    <string name="app_name" translatable="false">VetoRing</string>
+
+    <!-- Navegación inferior -->
+    <string name="nav_status">Reglas</string>
+    <string name="nav_lists">Listas</string>
+    <string name="nav_diagnostics">Historial</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- Cabecera y Estado -->
+    <string name="health_card_title_ok">Filtro activo</string>
+    <string name="health_card_desc_ok">VetoRing filtra y bloquea las llamadas entrantes según las reglas configuradas abajo.</string>
+    <string name="health_card_title_warning">Configuración incompleta</string>
+    <string name="health_card_desc_warning">Falta algún ajuste del sistema para que VetoRing pueda filtrar llamadas con fiabilidad.</string>
+    <string name="health_fix_button">Revisar ajustes</string>
+
+    <!-- Ámbitos / Pestañas -->
+    <string name="scope_global">Global</string>
+    <string name="scope_sim_1">SIM 1</string>
+    <string name="scope_sim_2">SIM 2</string>
+    <string name="scope_sim_slot_format">SIM %1$d</string>
+    <string name="scope_esim_badge">eSIM</string>
+    <string name="scope_physical_badge">Física</string>
+    <string name="esim_link_btn">+ Perfil eSIM</string>
+    <string name="esim_unlink_btn">Quitar perfil</string>
+    <string name="esim_profile_badge">eSIM #%1$d</string>
+
+    <!-- Interruptor Global -->
+    <string name="global_config_toggle_title">Modo Global</string>
+    <string name="global_config_toggle_desc_on">Utiliza el mismo filtro para todas tus tarjetas SIM.</string>
+    <string name="global_config_toggle_desc_off">Modo por SIM activo: configura SIM 1, SIM 2 y perfiles eSIM de forma independiente.</string>
+
+    <!-- Tarjeta de tarjetas SIM detectadas -->
+    <string name="sims_section_title">Tarjetas SIM detectadas</string>
+    <string name="sims_permission_needed_title">La identificación por SIM es opcional</string>
+    <string name="sims_permission_needed_body">Sin el permiso de estado del teléfono, VetoRing puede filtrar igualmente de forma global, pero no podrá separar reglas entre SIM 1 y SIM 2. Tus datos nunca salen del móvil.</string>
+    <string name="sims_grant_permission_btn">Activar detección por SIM</string>
+    <string name="sims_none_found">No se han detectado tarjetas SIM activas en este dispositivo.</string>
+
+    <!-- Reglas ("¿Qué quieres bloquear?") -->
+    <string name="scope_preview_title">Filtro (%1$s)</string>
+    <string name="rules_block_section_title">¿Qué llamadas quieres bloquear?</string>
+    <string name="rules_exceptions_section_title">Excepciones:</string>
+    <string name="rule_status_active">Activo</string>
+    <string name="rule_status_inactive">Desactivado</string>
+
+    <string name="rule_hidden_numbers">Números ocultos</string>
+    <string name="custom_use_blacklist">Números de la lista negra</string>
+    <string name="custom_block_unknown">Todas las llamadas entrantes</string>
+    <string name="custom_use_contacts">No bloquear a mis contactos</string>
+    <string name="custom_use_whitelist">No bloquear los números de la lista blanca</string>
+
+    <string name="rule_summary_disabled">Filtro desactivado: entran todas las llamadas.</string>
+    <string name="rule_summary_hidden">ocultos</string>
+    <string name="rule_summary_blacklist">lista negra</string>
+    <string name="rule_summary_unknown">todas las llamadas</string>
+    <string name="rule_summary_contacts">contactos</string>
+    <string name="rule_summary_whitelist">lista blanca</string>
+    <string name="rule_summary_blocking_format">Se bloquea: %1$s</string>
+    <string name="rule_summary_allowing_format">%1$s · Pasan: %2$s</string>
+
+    <string name="rule_action_section">Acción al bloquear</string>
+    <string name="rule_action_reject">Rechazar llamada</string>
+    <string name="rule_action_silence">Silenciar llamada</string>
+    <string name="rule_notify_on_veto">Mostrar una notificación cuando se filtre una llamada</string>
+    <string name="rule_contacts_perm_warning">Si deseas no bloquear las llamadas de tus contactos, es necesario acceder a tu agenda.</string>
+    <string name="rule_contacts_grant_btn">Permitir Contactos</string>
+    <string name="rule_lists_hint">Gestiona tus números y patrones desde la pestaña Listas.</string>
+
+    <!-- Notificaciones -->
+    <string name="notif_channel_vetoed_name">Llamadas bloqueadas o silenciadas</string>
+    <string name="notif_channel_vetoed_desc">Avisos discretos visibles solo si activas la notificación al vetar.</string>
+    <string name="notif_hidden_caller">Número oculto / privado</string>
+    <string name="notif_call_rejected_title">Llamada bloqueada: %1$s</string>
+    <string name="notif_call_silenced_title">Llamada silenciada: %1$s</string>
+
+    <!-- Excepción de llamada repetida (n.º de llamadas + MM:SS) -->
+    <string name="rule_repeat_section">Excepción por llamada repetida</string>
+    <string name="rule_repeat_enable">Permitir si el mismo número llama varias veces</string>
+    <string name="rule_repeat_count_label">Permitir desde la</string>
+    <string name="rule_repeat_count_value">%1$d.ª</string>
+    <string name="rule_repeat_count_decrease">Reducir número de llamadas</string>
+    <string name="rule_repeat_count_increase">Aumentar número de llamadas</string>
+    <string name="rule_repeat_minutes_label">Min</string>
+    <string name="rule_repeat_seconds_label">Seg</string>
+    <string name="rule_repeat_window_label">Tiempo límite (MM:SS)</string>
+    <string name="rule_repeat_picker_title">Seleccionar tiempo (MM : SS)</string>
+    <string name="rule_repeat_combined_summary">Si el mismo número llama %1$d veces en %2$s, pasará a partir de la %1$d.ª llamada.</string>
+
+    <!-- Múltiples Horarios -->
+    <string name="rule_schedule_section">Horarios de activación</string>
+    <string name="rule_schedule_enable">Activar filtro por horarios</string>
+    <string name="rule_schedule_mode_inside">Filtrar dentro de estos horarios</string>
+    <string name="rule_schedule_mode_outside">No filtrar en estos horarios</string>
+    <string name="rule_schedule_add_btn">Añadir horario</string>
+    <string name="rule_schedule_window_title">Horario %1$d</string>
+    <string name="rule_schedule_delete_desc">Eliminar horario</string>
+    <string name="rule_schedule_start">Desde</string>
+    <string name="rule_schedule_end">Hasta</string>
+    <string name="day_mon">L</string>
+    <string name="day_tue">M</string>
+    <string name="day_wed">X</string>
+    <string name="day_thu">J</string>
+    <string name="day_fri">V</string>
+    <string name="day_sat">S</string>
+    <string name="day_sun">D</string>
+
+    <!-- Pantalla de Listas y Diálogo simplificado -->
+    <string name="lists_title">Listas Negra y Blanca</string>
+    <string name="lists_subtitle">Gestiona números exactos, prefijos y comodines</string>
+    <string name="lists_shared_global_title">Listas globales</string>
+    <string name="lists_shared_global_desc_on">Utiliza las mismas listas negra y blanca para todas tus tarjetas SIM.</string>
+    <string name="lists_shared_global_desc_off">Cada tarjeta SIM tiene sus propias listas negra y blanca.</string>
+    <string name="lists_blacklist_tab">Lista negra (%1$d)</string>
+    <string name="lists_whitelist_tab">Lista blanca (%1$d)</string>
+    <string name="lists_add_manual_btn">Añadir</string>
+    <string name="lists_import_contacts_btn">Contactos</string>
+    <string name="lists_import_history_btn">Historial</string>
+    <string name="lists_empty_title">Esta lista está vacía</string>
+    <string name="lists_empty_body">Añade un número o patrón manualmente, o importa desde tu agenda o el historial de VetoRing.</string>
+    <string name="lists_delete_desc">Eliminar regla</string>
+
+    <string name="match_type_exact">Exacto</string>
+    <string name="match_type_prefix">Empieza por</string>
+    <string name="match_type_suffix">Termina en</string>
+    <string name="match_type_contains">Contiene</string>
+    <string name="match_type_wildcard">Comodines</string>
+
+    <string name="wizard_title">Añadir número o patrón</string>
+    <string name="wizard_helper">Introduce el número o patrón y elige abajo cómo debe coincidir con las llamadas entrantes.</string>
+    <string name="wizard_intl_note">Consejo: si el número es de tu país, no hace falta añadir el código de país (ej. %1$s). VetoRing lo detectará igual llegue con prefijo o sin él.</string>
+    <string name="wizard_pattern_label">Número o patrón</string>
+    <string name="wizard_pattern_placeholder">ej. %1$s612345678 o 902</string>
+    <string name="wizard_label_label">Nota o nombre (opcional)</string>
+    <string name="wizard_how_to_match">¿Cómo debe coincidir?</string>
+    <string name="match_option_exact_title">Número exacto</string>
+    <string name="match_option_exact_desc">Un único registro cubre %1$s y sin prefijo (ej. 987654321 coincide con %1$s987654321)</string>
+    <string name="match_option_prefix_title">Empieza por…</string>
+    <string name="match_option_prefix_desc">Pon 902 para cubrir 902… y %1$s902…, o pon %1$s91 si quieres solo %1$s</string>
+    <string name="match_option_suffix_title">Termina en…</string>
+    <string name="match_option_suffix_desc">Cualquier número que acabe en esas cifras sin importar el prefijo (ej. 1234)</string>
+    <string name="match_option_contains_title">Contiene…</string>
+    <string name="match_option_contains_desc">Si ese grupo de cifras aparece en cualquier parte (ej. 807)</string>
+    <string name="match_option_wildcard_title">Patrón con comodines (* y ?)</string>
+    <string name="match_option_wildcard_desc">* = varios dígitos, ? = un solo dígito (ej. 91* o 910????)</string>
+    <string name="wizard_insert_star">Añadir *</string>
+    <string name="wizard_insert_qmark">Añadir ?</string>
+    <string name="wizard_live_tester_title">Probador en vivo del patrón</string>
+    <string name="wizard_live_tester_label">Probar con un número de ejemplo</string>
+    <string name="wizard_live_tester_placeholder">ej. %1$s910123456</string>
+    <string name="wizard_live_tester_match">¡Coincide! Esta regla se aplicará a %1$s</string>
+    <string name="wizard_live_tester_no_match">No coincide con %1$s</string>
+    <string name="wizard_save_btn">Guardar</string>
+    <string name="wizard_cancel_btn">Cancelar</string>
+
+    <string name="import_contacts_title">Importar desde Contactos</string>
+    <string name="import_history_title">Importar desde Historial de VetoRing</string>
+    <string name="import_search_label">Buscar por nombre o número</string>
+    <string name="import_empty">No hay números disponibles para importar.</string>
+    <string name="import_add_selected">Importar (%1$d)</string>
+    <string name="lists_conflict_in_whitelist">Ya existe en la Lista blanca de este perfil. Elimínalo de la Lista blanca antes de añadirlo a la Lista negra.</string>
+    <string name="lists_conflict_in_blacklist">Ya existe en la Lista negra de este perfil. Elimínalo de la Lista negra antes de añadirlo a la Lista blanca.</string>
+    <string name="lists_already_in_current">Este patrón ya está guardado en esta lista.</string>
+    <string name="lists_badge_in_whitelist">En Lista blanca</string>
+    <string name="lists_badge_in_blacklist">En Lista negra</string>
+    <string name="lists_badge_in_current">Ya añadido</string>
+    <string name="lists_toast_conflict_skipped">Omitido: ya existe en la lista contraria de este perfil.</string>
+
+    <!-- Pantalla de Historial y Simulador -->
+    <string name="diag_title">Historial de llamadas</string>
+    <string name="diag_subtitle">Registro de llamadas permitidas, silenciadas y bloqueadas</string>
+    <string name="diag_empty_title">Aún no hay llamadas en el historial</string>
+    <string name="diag_empty_body">Cuando VetoRing evalúe llamadas entrantes, aparecerán aquí con su resultado y el motivo.</string>
+    <string name="diag_clear_btn">Vaciar</string>
+    <string name="history_hidden_number">Número oculto / privado</string>
+    <string name="history_sim_unknown">SIM</string>
+    <string name="history_search_hint">Buscar por nombre o número…</string>
+    <string name="history_filter_all">Todas</string>
+    <string name="history_filter_vetoed">Vetadas</string>
+    <string name="history_filter_allowed">Permitidas</string>
+    <string name="history_filter_sim_all">Todas las SIM</string>
+    <string name="history_filter_empty_title">Sin llamadas que coincidan</string>
+    <string name="history_filter_empty_body">Prueba a limpiar la búsqueda o cambiar los filtros de SIM o resultado.</string>
+    <string name="history_quick_whitelist">+ Lista blanca</string>
+    <string name="history_quick_blacklist">+ Lista negra</string>
+    <string name="history_remove_from_list">Quitar de la lista</string>
+    <string name="history_clear_confirm_title">¿Vaciar el historial?</string>
+    <string name="history_clear_confirm_body">Se borrarán todos los registros de llamadas guardados dentro de VetoRing. El registro del sistema de tu teléfono no se tocará.</string>
+
+    <string name="verdict_title_allow">Llamada permitida</string>
+    <string name="verdict_title_reject">Llamada bloqueada</string>
+    <string name="verdict_title_silence">Llamada silenciada</string>
+    <string name="reason_outgoing_call">Es una llamada saliente.</string>
+    <string name="reason_disabled">El filtro está desactivado.</string>
+    <string name="reason_outside_schedule">Fuera del horario de filtrado configurado.</string>
+    <string name="reason_repeat_call">Excepción por llamada repetida.</string>
+    <string name="reason_hidden_number">Número oculto o privado.</string>
+    <string name="reason_block_all">Bloqueo total de llamadas activado.</string>
+    <string name="reason_blacklist_pat">Coincide con la Lista negra (%1$s).</string>
+    <string name="reason_blacklist">Está en la Lista negra.</string>
+    <string name="reason_whitelist_pat">Coincide con la Lista blanca (%1$s).</string>
+    <string name="reason_whitelist">Está en la Lista blanca.</string>
+    <string name="reason_contacts_allowed">Está guardado en tus Contactos.</string>
+    <string name="reason_not_in_exceptions">No está en tus excepciones permitidas.</string>
+    <string name="reason_default_allow">No coincide con ninguna regla de bloqueo.</string>
+
+    <string name="sim_card_title">Simulador de reglas</string>
+    <string name="sim_card_subtitle">Comprueba cómo responderían tus reglas de arriba según número, SIM, día y hora (sin llamar)</string>
+    <string name="sim_number_label">Número entrante</string>
+    <string name="sim_hidden_toggle">Número oculto</string>
+    <string name="sim_in_contacts_toggle">Guardado en la agenda</string>
+    <string name="sim_repeat_toggle">Llamada repetida (cumpliendo los requisitos)</string>
+    <string name="sim_day_time_label">Día y hora simulados (para probar horarios)</string>
+    <string name="sim_time_label">Hora</string>
+    <string name="sim_run_btn">Simular llamada</string>
+    <string name="sim_result_scope_note">Regla aplicada: %1$s</string>
+
+    <!-- Ajustes y Asistente de Permisos -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_back_desc">Volver</string>
+    <string name="settings_permissions_nav_title">Permisos</string>
+    <string name="settings_permissions_summary_ok">Rol activo · %1$d de %2$d opcionales</string>
+    <string name="settings_permissions_summary_missing">Falta activar el permiso necesario</string>
+    <string name="settings_battery_nav_title">Batería y segundo plano</string>
+    <string name="settings_battery_nav_summary">Optimización, pausa sin uso y fabricante</string>
+    <string name="settings_battery_status_ok">Protegida</string>
+    <string name="settings_battery_status_review">Revisar</string>
+    <string name="settings_permissions_section">Permisos (mínimos y opcionales)</string>
+    <string name="settings_battery_section">Batería y fiabilidad en segundo plano</string>
+    <string name="settings_reset_section">Datos y restablecimiento</string>
+    <string name="settings_about_section">Acerca de VetoRing</string>
+
+    <string name="settings_reset_title">Restablecer ajustes de fábrica</string>
+    <string name="settings_reset_desc">Borra por completo todas las reglas, listas negra y blanca, perfiles eSIM, horarios e historial de VetoRing.</string>
+    <string name="settings_reset_btn">Borrar todo y restablecer</string>
+    <string name="settings_reset_confirm_title">¿Restablecer todo de fábrica?</string>
+    <string name="settings_reset_confirm_body">Se eliminarán permanentemente todas tus reglas, listas negra y blanca, horarios, perfiles eSIM e historial de llamadas de VetoRing.</string>
+    <string name="settings_reset_confirm_yes">Sí, borrar todo</string>
+
+    <string name="settings_debug_section">Depuración y registro de fallos</string>
+    <string name="settings_debug_toggle_title">Modo depuración (.txt)</string>
+    <string name="settings_debug_toggle_desc">Guarda registros técnicos en local solo mientras esté activo. Al desactivarlo, los registros se borran por completo.</string>
+    <string name="settings_debug_size_format">Tamaño actual: %1$s</string>
+    <string name="settings_debug_export_btn">Guardar .txt</string>
+    <string name="settings_debug_share_btn">Compartir .txt</string>
+    <string name="settings_debug_exported_ok">Archivo de depuración guardado correctamente.</string>
+    <string name="settings_debug_exported_err">No se pudo guardar el archivo de depuración.</string>
+    <string name="settings_debug_share_chooser">Enviar registro de VetoRing</string>
+
+    <string name="perm_status_granted">Activo</string>
+    <string name="perm_status_missing">Pendiente</string>
+    <string name="perm_status_optional">Opcional</string>
+    <string name="perm_action_configure">Configurar</string>
+    <string name="perm_action_open_settings">Abrir ajustes</string>
+
+    <!-- Permiso 1: Rol de filtro de llamadas (único obligatorio) -->
+    <string name="perm_role_title">Rol de filtro de llamadas (Necesario)</string>
+    <string name="perm_role_desc">Permite que Android consulte a VetoRing antes de hacer sonar el teléfono. Seguirás usando tu app de Teléfono habitual.</string>
+    <string name="perm_role_unavailable">Este dispositivo no admite el rol de filtro de llamadas.</string>
+
+    <!-- Permiso 2: Estado del teléfono / tarjetas SIM (Opcional) -->
+    <string name="perm_phone_title">Leer tarjetas SIM activas (Opcional)</string>
+    <string name="perm_phone_desc">Solo es necesario si quieres reglas independientes para SIM 1, SIM 2 o eSIM. VetoRing nunca sube tus números ni datos de SIM.</string>
+
+    <!-- Permiso 3: Contactos (Opcional) -->
+    <string name="perm_contacts_title">Leer Contactos (Opcional)</string>
+    <string name="perm_contacts_desc">Solo necesario si activas «No bloquear a mis contactos» o importas desde tu agenda. Nota: en Android 11+, sin este permiso Android no envía llamadas de contactos guardados al filtro.</string>
+
+    <!-- Permiso 4: Notificaciones (Opcional Android 13+) -->
+    <string name="perm_notif_title">Notificaciones (Opcional)</string>
+    <string name="perm_notif_desc">Solo se usa si quieres recibir avisos discretos al vetar una llamada o si falta algún ajuste del sistema.</string>
+
+    <!-- Batería y fabricantes -->
+    <string name="battery_status_title">Optimización de batería</string>
+    <string name="battery_card_desc">Pon la batería de VetoRing en «Sin restricciones» para que el sistema no retrase ni detenga el filtro de llamadas.</string>
+    <string name="battery_status_unrestricted">Sin restricciones (recomendado)</string>
+    <string name="battery_status_restricted">Limitada por el sistema (puede retrasar el filtro)</string>
+    <string name="battery_open_settings">Ajustes de batería</string>
+    <string name="battery_open_app_info">Info de la app</string>
+    <string name="unused_app_status_title">Pausar app y retirar permisos sin uso</string>
+    <string name="unused_app_status_protected">Desactivado (protegida)</string>
+    <string name="unused_app_status_at_risk">Activo (desactivar en Info)</string>
+    <string name="unused_app_hint">En Info de la app, desactiva «Pausar la actividad de la aplicación si no se utiliza» y/o «Quitar los permisos si no se utiliza» para que Android nunca retire permisos ni pause VetoRing aunque pases semanas sin abrirla.</string>
+    <string name="oem_autostart_card_title">Inicio automático en segundo plano</string>
+    <string name="oem_autostart_status_manual">Comprobación manual</string>
+    <string name="oem_autostart_unreadable_note">Android no permite a las apps consultar automáticamente este ajuste privado del fabricante.</string>
+    <string name="oem_detected_format">Fabricante detectado: %1$s</string>
+    <string name="oem_autostart_btn">Abrir inicio automático del fabricante</string>
+    <string name="oem_guide_xiaomi">En Xiaomi / Redmi / Poco (MIUI / HyperOS): entra en Info de la app → Ahorro de batería → Sin restricciones, y activa Inicio automático.</string>
+    <string name="oem_guide_samsung">En Samsung (One UI): entra en Info de la app → Batería → Sin restricciones, y comprueba que VetoRing no esté en aplicaciones en suspensión profunda.</string>
+    <string name="oem_guide_oppo">En Oppo / Realme / OnePlus (ColorOS / OxygenOS): activa Permitir actividad en segundo plano e Inicio automático en Info de la app → Uso de batería.</string>
+    <string name="oem_guide_vivo">En Vivo / iQOO (Funtouch / OriginOS): activa Consumo elevado en segundo plano e Inicio automático desde iManager o Info de la app.</string>
+    <string name="oem_guide_huawei">En Huawei / Honor (EMUI / MagicOS): ve a Ajustes → Batería → Inicio de aplicaciones → desactiva Gestión automática para VetoRing y activa las 3 opciones manuales.</string>
+    <string name="oem_guide_generic">Entra en Info de la app → Batería y selecciona \"Sin restricciones\" para que Android no detenga ni retrase el servicio de filtrado.</string>
+
+    <!-- Diálogo explicativo -->
+    <string name="rationale_why_title">Por qué VetoRing pide este permiso</string>
+    <string name="rationale_privacy_note">100 % local en tu móvil. Sin permiso de internet, sin anuncios y sin servidores externos.</string>
+    <string name="rationale_continue">Continuar</string>
+    <string name="rationale_cancel">Ahora no</string>
+
+    <!-- Banner de bienvenida -->
+    <string name="onboarding_title">Te damos la bienvenida a VetoRing</string>
+    <string name="onboarding_body">VetoRing necesita ser tu app de filtro de llamadas para poder trabajar de forma nativa en tu teléfono sin que tengas que cambiar tu app de Teléfono. El resto de permisos son opcionales.</string>
+    <string name="onboarding_start_btn">Asignar VetoRing como app predeterminada</string>
+
+    <!-- Acerca de -->
+    <string name="about_version_format">Versión %1$s (%2$d)</string>
+    <string name="about_privacy_summary" formatted="false">Diseño 100 % offline: VetoRing ni siquiera declara el permiso INTERNET en su manifiesto. Aplicación 100 % gratis, sin publicidad ni suscripciones.</string>
+    <string name="settings_website_btn">Web oficial (vetoring.app)</string>
+
+    <!-- Apariencia, Tema e Idioma -->
+    <string name="settings_appearance_section">Apariencia, tema e idioma</string>
+    <string name="settings_language_title">Idioma de la aplicación</string>
+    <string name="settings_language_desc">Por defecto sigue el idioma del teléfono, o elige uno de los idiomas incluidos.</string>
+    <string name="settings_language_system">Predeterminado del sistema</string>
+    <string name="settings_dynamic_color_title">Paleta de colores</string>
+    <string name="settings_dynamic_color_desc">Sigue automáticamente el modo Claro y Oscuro del sistema. Elige entre VetoRing Coral o los colores dinámicos de tu fondo (Material You).</string>
+    <string name="settings_dynamic_color_palette_vetoring">VetoRing Coral</string>
+    <string name="settings_dynamic_color_palette_system">Color dinámico</string>
+    <string name="settings_dynamic_color_android12_note">Los colores dinámicos requieren Android 12 o superior; en Android 11 se usa VetoRing Coral.</string>
+
+    <!-- Retención del historial -->
+    <string name="settings_history_section">Historial de llamadas y retención</string>
+    <string name="settings_retention_title">Conservar historial durante</string>
+    <string name="settings_retention_desc">Elimina automáticamente los registros antiguos dentro de VetoRing pasado este plazo.</string>
+    <string name="settings_retention_7d">7 días</string>
+    <string name="settings_retention_30d">30 días</string>
+    <string name="settings_retention_90d">90 días</string>
+    <string name="settings_retention_1y">1 año</string>
+    <string name="settings_retention_unlimited">Ilimitado</string>
+    <string name="settings_clear_history_btn">Vaciar historial ahora</string>
+
+    <!-- Copia de seguridad local JSON -->
+    <string name="settings_backup_section">Copia de seguridad local (JSON)</string>
+    <string name="settings_backup_title">Reglas, horarios y listas</string>
+    <string name="settings_backup_desc">Exporta o restaura tu configuración Global/SIM, horarios y listas negra y blanca en un archivo JSON local, sin nube.</string>
+    <string name="settings_backup_export_btn">Exportar JSON</string>
+    <string name="settings_backup_import_btn">Importar JSON</string>
+    <string name="settings_backup_export_ok">Copia de seguridad exportada correctamente.</string>
+    <string name="settings_backup_export_err">No se pudo exportar la copia de seguridad.</string>
+    <string name="settings_backup_import_ok">Copia de seguridad restaurada correctamente.</string>
+    <string name="settings_backup_import_err">Archivo JSON no válido o ilegible.</string>
+    <string name="settings_backup_confirm_title">¿Restaurar copia de seguridad?</string>
+    <plurals name="backup_count_scopes">
+        <item quantity="one">%d ámbito</item>
+        <item quantity="other">%d ámbitos</item>
+    </plurals>
+    <plurals name="backup_count_schedules">
+        <item quantity="one">%d horario</item>
+        <item quantity="other">%d horarios</item>
+    </plurals>
+    <plurals name="backup_count_list_entries">
+        <item quantity="one">%d entrada de lista</item>
+        <item quantity="other">%d entradas de listas</item>
+    </plurals>
+    <string name="settings_backup_confirm_body">Este archivo contiene %1$s, %2$s y %3$s. Al restaurarlo se sustituirán tus reglas y listas actuales.</string>
+    <string name="settings_backup_confirm_yes">Restaurar</string>
+
+    <!-- Asistente inicial (Onboarding) -->
+    <string name="onboarding_step_badge">Paso %1$d de %2$d</string>
+    <string name="onboarding_welcome_title">Filtro privado de llamadas</string>
+    <string name="onboarding_welcome_desc">VetoRing permite filtrar y bloquear las llamadas entrantes antes de que suenen en tu teléfono.</string>
+    <string name="onboarding_privacy_chip_offline">100 % privado – Sin acceso a internet</string>
+    <string name="onboarding_privacy_chip_nolog">No lee el registro de llamadas del sistema</string>
+    <string name="onboarding_privacy_chip_sim">Reglas independientes por tarjeta SIM</string>
+    <string name="onboarding_privacy_chip_schedule">Filtra según el horario y el día</string>
+    <string name="onboarding_privacy_chip_repeat">Evita perder llamadas importantes (modo repetición)</string>
+    <string name="onboarding_privacy_chip_free">Sin publicidad ni suscripciones, 100 % gratis</string>
+    <string name="onboarding_role_step_title">Activar filtro de llamadas</string>
+    <string name="onboarding_role_step_desc">Android necesita asignar a VetoRing como app de identificador de llamadas y spam para poder evaluar las llamadas en tiempo real.</string>
+    <string name="onboarding_optional_step_title">Permisos opcionales y batería</string>
+    <string name="onboarding_optional_step_desc">Concede solo lo que vayas a usar. Podrás activarlo o revocarlo más adelante desde Ajustes.</string>
+    <string name="onboarding_battery_hint">Recomendado: pon la batería en «Sin restricciones» para que el sistema no retrase el filtrado.</string>
+    <string name="onboarding_next_btn">Siguiente</string>
+    <string name="onboarding_back_btn">Atrás</string>
+    <string name="onboarding_skip_btn">Omitir</string>
+    <string name="onboarding_finish_btn">Empezar a usar VetoRing</string>
+    <string name="settings_reopen_onboarding_btn">Volver a ver el asistente inicial</string>
+</resources>

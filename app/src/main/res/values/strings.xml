@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App identity (do not translate) -->
+    <string name="app_name" translatable="false">VetoRing</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_status">Rules</string>
+    <string name="nav_lists">Lists</string>
+    <string name="nav_diagnostics">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Header & Status -->
+    <string name="health_card_title_ok">Filter active</string>
+    <string name="health_card_desc_ok">VetoRing screens and blocks incoming calls based on the rules below.</string>
+    <string name="health_card_title_warning">Setup incomplete</string>
+    <string name="health_card_desc_warning">One or more system settings are missing so VetoRing can screen calls reliably.</string>
+    <string name="health_fix_button">Review setup</string>
+
+    <!-- Scopes / Tabs -->
+    <string name="scope_global">Global</string>
+    <string name="scope_sim_1">SIM 1</string>
+    <string name="scope_sim_2">SIM 2</string>
+    <string name="scope_sim_slot_format">SIM %1$d</string>
+    <string name="scope_esim_badge">eSIM</string>
+    <string name="scope_physical_badge">Physical</string>
+    <string name="esim_link_btn">+ eSIM profile</string>
+    <string name="esim_unlink_btn">Remove profile</string>
+    <string name="esim_profile_badge">eSIM #%1$d</string>
+
+    <!-- Global config switch -->
+    <string name="global_config_toggle_title">Global mode</string>
+    <string name="global_config_toggle_desc_on">Uses the same filter for all your SIM cards.</string>
+    <string name="global_config_toggle_desc_off">Per-SIM mode active: configure SIM 1, SIM 2 and eSIM profiles independently.</string>
+
+    <!-- Detected SIMs card -->
+    <string name="sims_section_title">Detected SIM cards</string>
+    <string name="sims_permission_needed_title">SIM identification is optional</string>
+    <string name="sims_permission_needed_body">Without the phone state permission, VetoRing can still filter calls globally, but cannot separate SIM 1 and SIM 2 rules. Your call data stays 100% on your device.</string>
+    <string name="sims_grant_permission_btn">Enable per-SIM detection</string>
+    <string name="sims_none_found">No active SIM cards detected on this device.</string>
+
+    <!-- Scope Rules ("What do you want to block?") -->
+    <string name="scope_preview_title">Filter (%1$s)</string>
+    <string name="rules_block_section_title">What do you want to block?</string>
+    <string name="rules_exceptions_section_title">Exceptions:</string>
+    <string name="rule_status_active">Active</string>
+    <string name="rule_status_inactive">Disabled</string>
+
+    <string name="rule_hidden_numbers">Hidden numbers</string>
+    <string name="custom_use_blacklist">Blacklist numbers</string>
+    <string name="custom_block_unknown">All incoming calls</string>
+    <string name="custom_use_contacts">Don\'t block my Contacts</string>
+    <string name="custom_use_whitelist">Don\'t block Whitelist numbers</string>
+
+    <string name="rule_summary_disabled">Filter disabled: all incoming calls ring normally.</string>
+    <string name="rule_summary_hidden">hidden</string>
+    <string name="rule_summary_blacklist">blacklist</string>
+    <string name="rule_summary_unknown">all calls</string>
+    <string name="rule_summary_contacts">contacts</string>
+    <string name="rule_summary_whitelist">whitelist</string>
+    <string name="rule_summary_blocking_format">Blocking: %1$s</string>
+    <string name="rule_summary_allowing_format">%1$s · Allowed: %2$s</string>
+
+    <string name="rule_action_section">Action when blocked</string>
+    <string name="rule_action_reject">Reject call</string>
+    <string name="rule_action_silence">Silence call</string>
+    <string name="rule_notify_on_veto">Show a notification when a call is filtered</string>
+    <string name="rule_contacts_perm_warning">If you want to allow calls from your contacts, VetoRing needs access to your contacts.</string>
+    <string name="rule_contacts_grant_btn">Grant Contacts</string>
+    <string name="rule_lists_hint">Manage numbers and patterns in the Lists tab.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_vetoed_name">Blocked &amp; silenced calls</string>
+    <string name="notif_channel_vetoed_desc">Discreet alerts shown only when you enable veto notifications.</string>
+    <string name="notif_hidden_caller">Hidden / private number</string>
+    <string name="notif_call_rejected_title">Call blocked: %1$s</string>
+    <string name="notif_call_silenced_title">Call silenced: %1$s</string>
+
+    <!-- Repeat Call Exemption (count + MM:SS) -->
+    <string name="rule_repeat_section">Repeat call exemption</string>
+    <string name="rule_repeat_enable">Allow if the same number calls repeatedly</string>
+    <string name="rule_repeat_count_label">Allow from call</string>
+    <string name="rule_repeat_count_value">#%1$d</string>
+    <string name="rule_repeat_count_decrease">Decrease call count</string>
+    <string name="rule_repeat_count_increase">Increase call count</string>
+    <string name="rule_repeat_minutes_label">Min</string>
+    <string name="rule_repeat_seconds_label">Sec</string>
+    <string name="rule_repeat_window_label">Time window (MM:SS)</string>
+    <string name="rule_repeat_picker_title">Select time (MM : SS)</string>
+    <string name="rule_repeat_combined_summary">If the same number calls %1$d times within %2$s, call #%1$d and later will pass.</string>
+
+    <!-- Multiple Schedules -->
+    <string name="rule_schedule_section">Active schedules</string>
+    <string name="rule_schedule_enable">Enable schedule rules</string>
+    <string name="rule_schedule_mode_inside">Filter within these schedules</string>
+    <string name="rule_schedule_mode_outside">Do NOT filter within these schedules</string>
+    <string name="rule_schedule_add_btn">Add schedule</string>
+    <string name="rule_schedule_window_title">Schedule %1$d</string>
+    <string name="rule_schedule_delete_desc">Delete schedule</string>
+    <string name="rule_schedule_start">From</string>
+    <string name="rule_schedule_end">Until</string>
+    <!-- Single-letter day abbreviations shown on narrow circular weekday chips -->
+    <!-- Monday -->
+    <string name="day_mon">M</string>
+    <!-- Tuesday -->
+    <string name="day_tue">T</string>
+    <!-- Wednesday -->
+    <string name="day_wed">W</string>
+    <!-- Thursday -->
+    <string name="day_thu">T</string>
+    <!-- Friday -->
+    <string name="day_fri">F</string>
+    <!-- Saturday -->
+    <string name="day_sat">S</string>
+    <!-- Sunday -->
+    <string name="day_sun">S</string>
+
+    <!-- Lists Screen & Clear Add Dialog -->
+    <string name="lists_title">Blacklist &amp; Whitelist</string>
+    <string name="lists_subtitle">Manage exact numbers, prefixes and wildcard patterns</string>
+    <string name="lists_shared_global_title">Global lists</string>
+    <string name="lists_shared_global_desc_on">Uses the same blacklist and whitelist for all your SIM cards.</string>
+    <string name="lists_shared_global_desc_off">Each SIM card has its own blacklist and whitelist.</string>
+    <string name="lists_blacklist_tab">Blacklist (%1$d)</string>
+    <string name="lists_whitelist_tab">Whitelist (%1$d)</string>
+    <string name="lists_add_manual_btn">Add</string>
+    <string name="lists_import_contacts_btn">Contacts</string>
+    <string name="lists_import_history_btn">History</string>
+    <string name="lists_empty_title">This list is empty</string>
+    <string name="lists_empty_body">Add a phone number or pattern, or import from Contacts or VetoRing history.</string>
+    <string name="lists_delete_desc">Delete entry</string>
+
+    <string name="match_type_exact">Exact</string>
+    <string name="match_type_prefix">Starts with</string>
+    <string name="match_type_suffix">Ends with</string>
+    <string name="match_type_contains">Contains</string>
+    <string name="match_type_wildcard">Wildcards</string>
+
+    <string name="wizard_title">Add number or pattern</string>
+    <string name="wizard_helper">Enter a number or pattern and choose below how VetoRing should match incoming calls.</string>
+    <!-- %1$s is the detected local country calling code (e.g. +34, +1) -->
+    <string name="wizard_intl_note">Tip: For local numbers, you don\'t need to include the country code (e.g. %1$s). VetoRing matches both formats automatically.</string>
+    <string name="wizard_pattern_label">Number or pattern</string>
+    <!-- %1$s is the detected local country calling code (e.g. +34, +1) -->
+    <string name="wizard_pattern_placeholder">e.g. %1$s612345678 or 902</string>
+    <string name="wizard_label_label">Note / name (optional)</string>
+    <string name="wizard_how_to_match">How should this rule match?</string>
+    <string name="match_option_exact_title">Exact number</string>
+    <!-- %1$s is the detected local country calling code (e.g. +34, +1) -->
+    <string name="match_option_exact_desc">One entry covers %1$s and national format (e.g. 987654321 matches %1$s987654321)</string>
+    <string name="match_option_prefix_title">Starts with…</string>
+    <!-- %1$s is the detected local country calling code (e.g. +34, +1) -->
+    <string name="match_option_prefix_desc">Write 902 to match both 902… and %1$s902…, or %1$s91 to restrict to %1$s</string>
+    <string name="match_option_suffix_title">Ends with…</string>
+    <string name="match_option_suffix_desc">Any number ending with those digits regardless of prefix (e.g. 1234)</string>
+    <string name="match_option_contains_title">Contains…</string>
+    <string name="match_option_contains_desc">If those digits appear anywhere in the number (e.g. 807)</string>
+    <string name="match_option_wildcard_title">Wildcard pattern (* and ?)</string>
+    <string name="match_option_wildcard_desc">* = any digits, ? = single digit (e.g. 91* or 910????)</string>
+    <string name="wizard_insert_star">Insert *</string>
+    <string name="wizard_insert_qmark">Insert ?</string>
+    <string name="wizard_live_tester_title">Live pattern tester</string>
+    <string name="wizard_live_tester_label">Test with a sample number</string>
+    <string name="wizard_live_tester_placeholder">e.g. %1$s910123456</string>
+    <string name="wizard_live_tester_match">Matches! This rule applies to %1$s</string>
+    <string name="wizard_live_tester_no_match">Does not match %1$s</string>
+    <string name="wizard_save_btn">Save</string>
+    <string name="wizard_cancel_btn">Cancel</string>
+
+    <string name="import_contacts_title">Import from Contacts</string>
+    <string name="import_history_title">Import from VetoRing History</string>
+    <string name="import_search_label">Filter by name or number</string>
+    <string name="import_empty">No numbers found to import.</string>
+    <string name="import_add_selected">Import (%1$d)</string>
+    <string name="lists_conflict_in_whitelist">Already in Whitelist for this profile. Delete it from Whitelist before adding it to Blacklist.</string>
+    <string name="lists_conflict_in_blacklist">Already in Blacklist for this profile. Delete it from Blacklist before adding it to Whitelist.</string>
+    <string name="lists_already_in_current">Already saved in this list.</string>
+    <string name="lists_badge_in_whitelist">In Whitelist</string>
+    <string name="lists_badge_in_blacklist">In Blacklist</string>
+    <string name="lists_badge_in_current">Already added</string>
+    <string name="lists_toast_conflict_skipped">Skipped: already exists in the opposite list for this profile.</string>
+
+    <!-- History screen & Rule Simulator -->
+    <string name="diag_title">Call History</string>
+    <string name="diag_subtitle">Log of allowed, silenced, and blocked calls</string>
+    <string name="diag_empty_title">No calls in history yet</string>
+    <string name="diag_empty_body">Once VetoRing screens incoming calls, they will appear here with the result and reason.</string>
+    <string name="diag_clear_btn">Clear</string>
+    <string name="history_hidden_number">Hidden / private number</string>
+    <string name="history_sim_unknown">SIM</string>
+    <string name="history_search_hint">Search by name or number…</string>
+    <string name="history_filter_all">All</string>
+    <string name="history_filter_vetoed">Vetoed</string>
+    <string name="history_filter_allowed">Allowed</string>
+    <string name="history_filter_sim_all">All SIMs</string>
+    <string name="history_filter_empty_title">No matching calls</string>
+    <string name="history_filter_empty_body">Try clearing your search or switching the SIM / result filters.</string>
+    <string name="history_quick_whitelist">+ Whitelist</string>
+    <string name="history_quick_blacklist">+ Blacklist</string>
+    <string name="history_remove_from_list">Remove from list</string>
+    <string name="history_clear_confirm_title">Clear call history?</string>
+    <string name="history_clear_confirm_body">All call records stored inside VetoRing will be removed. Your system Phone call log will not be touched.</string>
+
+    <string name="verdict_title_allow">Call allowed</string>
+    <string name="verdict_title_reject">Call blocked</string>
+    <string name="verdict_title_silence">Call silenced</string>
+    <string name="reason_outgoing_call">Outgoing call.</string>
+    <string name="reason_disabled">Filter is disabled.</string>
+    <string name="reason_outside_schedule">Outside active filtering schedule.</string>
+    <string name="reason_repeat_call">Allowed by repeat-call exemption.</string>
+    <string name="reason_hidden_number">Hidden or private number.</string>
+    <string name="reason_block_all">All-call blocking is active.</string>
+    <string name="reason_blacklist_pat">Matches Blacklist (%1$s).</string>
+    <string name="reason_blacklist">Listed in Blacklist.</string>
+    <string name="reason_whitelist_pat">Matches Whitelist (%1$s).</string>
+    <string name="reason_whitelist">Listed in Whitelist.</string>
+    <string name="reason_contacts_allowed">Saved in your Contacts.</string>
+    <string name="reason_not_in_exceptions">Not in your allowed exceptions.</string>
+    <string name="reason_default_allow">Does not match any block rule.</string>
+
+    <string name="sim_card_title">Rule Simulator</string>
+    <string name="sim_card_subtitle">Check how your rules above would handle a call by number, SIM, day, and time (without calling)</string>
+    <string name="sim_number_label">Incoming number</string>
+    <string name="sim_hidden_toggle">Hidden number</string>
+    <string name="sim_in_contacts_toggle">Saved in contacts</string>
+    <string name="sim_repeat_toggle">Repeat call (requirements met)</string>
+    <string name="sim_day_time_label">Simulated day &amp; time (for schedules)</string>
+    <string name="sim_time_label">Time</string>
+    <string name="sim_run_btn">Simulate call</string>
+    <string name="sim_result_scope_note">Rule applied: %1$s</string>
+
+    <!-- Settings & Permissions Wizard -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_back_desc">Back</string>
+    <string name="settings_permissions_nav_title">Permissions</string>
+    <string name="settings_permissions_summary_ok">Role active · %1$d of %2$d optional</string>
+    <string name="settings_permissions_summary_missing">Required permission pending</string>
+    <string name="settings_battery_nav_title">Battery &amp; background</string>
+    <string name="settings_battery_nav_summary">Optimization, unused-app pause &amp; OEM settings</string>
+    <string name="settings_battery_status_ok">Protected</string>
+    <string name="settings_battery_status_review">Review</string>
+    <string name="settings_permissions_section">Permissions (minimal &amp; optional)</string>
+    <string name="settings_battery_section">Battery &amp; Background Reliability</string>
+    <string name="settings_reset_section">Data &amp; Reset</string>
+    <string name="settings_about_section">About VetoRing</string>
+
+    <string name="settings_reset_title">Factory reset VetoRing</string>
+    <string name="settings_reset_desc">Erases all rules, Global/SIM lists, eSIM profiles, schedules, and call history inside VetoRing.</string>
+    <string name="settings_reset_btn">Reset to factory defaults</string>
+    <string name="settings_reset_confirm_title">Reset everything?</string>
+    <string name="settings_reset_confirm_body">All your VetoRing rules, Blacklist/Whitelist entries, schedules, eSIM profiles, and call history will be permanently deleted.</string>
+    <string name="settings_reset_confirm_yes">Erase all &amp; reset</string>
+
+    <string name="settings_debug_section">Diagnostics &amp; Debug Mode</string>
+    <string name="settings_debug_toggle_title">Debug mode (.txt)</string>
+    <string name="settings_debug_toggle_desc">Records local troubleshooting logs only while enabled. Disabling it immediately erases all stored debug logs.</string>
+    <string name="settings_debug_size_format">Current log size: %1$s</string>
+    <string name="settings_debug_export_btn">Save .txt</string>
+    <string name="settings_debug_share_btn">Share .txt</string>
+    <string name="settings_debug_exported_ok">Debug log saved successfully.</string>
+    <string name="settings_debug_exported_err">Could not export debug log.</string>
+    <string name="settings_debug_share_chooser">Share VetoRing debug log</string>
+
+    <string name="perm_status_granted">Active</string>
+    <string name="perm_status_missing">Pending</string>
+    <string name="perm_status_optional">Optional</string>
+    <string name="perm_action_configure">Configure</string>
+    <string name="perm_action_open_settings">Open settings</string>
+
+    <!-- Permission 1: Call Screening Role (only required one) -->
+    <string name="perm_role_title">Call Screening Role (Required)</string>
+    <string name="perm_role_desc">Allows Android to ask VetoRing in the background before ringing. You keep using your phone\'s default dialer.</string>
+    <string name="perm_role_unavailable">This device does not support the Call Screening role.</string>
+
+    <!-- Permission 2: Phone State (Optional for Multi-SIM) -->
+    <string name="perm_phone_title">Read SIM &amp; phone state (Optional)</string>
+    <string name="perm_phone_desc">Only needed if you want separate rules for SIM 1, SIM 2, or eSIMs. VetoRing never uploads SIM data or phone numbers.</string>
+
+    <!-- Permission 3: Contacts (Optional for contact rules) -->
+    <string name="perm_contacts_title">Read Contacts (Optional)</string>
+    <string name="perm_contacts_desc">Only needed if you enable \"Don\'t block my Contacts\" or import contacts. Note: on Android 11+, without this permission Android skips screening calls from saved contacts.</string>
+
+    <!-- Permission 4: Notifications (Optional Android 13+) -->
+    <string name="perm_notif_title">Notifications (Optional)</string>
+    <string name="perm_notif_desc">Only used if you want discreet alerts when a call is vetoed or if system protection needs attention.</string>
+
+    <!-- Battery & OEM optimization -->
+    <string name="battery_status_title">Battery optimization</string>
+    <string name="battery_card_desc">Set VetoRing\'s battery usage to Unrestricted so Android never delays or stops call screening.</string>
+    <string name="battery_status_unrestricted">Unrestricted (recommended)</string>
+    <string name="battery_status_restricted">Optimized by system (may delay screening)</string>
+    <string name="battery_open_settings">Open battery settings</string>
+    <string name="battery_open_app_info">Open App Info</string>
+    <string name="unused_app_status_title">Unused app hibernation / auto-revoke</string>
+    <string name="unused_app_status_protected">Disabled (protected)</string>
+    <string name="unused_app_status_at_risk">Active (disable in App Info)</string>
+    <string name="unused_app_hint">In App Info, disable \"Pause app activity if unused\" / \"Remove permissions if app isn\'t used\" so Android never revokes permissions or pauses VetoRing if you don\'t open the UI for weeks.</string>
+    <string name="oem_autostart_card_title">Background autostart</string>
+    <string name="oem_autostart_status_manual">Check manually</string>
+    <string name="oem_autostart_unreadable_note">Android does not allow apps to read this manufacturer-specific setting automatically.</string>
+    <string name="oem_detected_format">Detected manufacturer: %1$s</string>
+    <string name="oem_autostart_btn">Open OEM autostart / background settings</string>
+    <string name="oem_guide_xiaomi">On Xiaomi / Redmi / Poco (MIUI / HyperOS): go to App Info → Battery saver → No restrictions, and enable Autostart.</string>
+    <string name="oem_guide_samsung">On Samsung (One UI): go to App Info → Battery → Unrestricted, and make sure VetoRing is not in Deep sleeping apps.</string>
+    <string name="oem_guide_oppo">On Oppo / Realme / OnePlus (ColorOS / OxygenOS): enable Allow background activity and Auto-launch in App Info → Battery usage.</string>
+    <string name="oem_guide_vivo">On Vivo / iQOO (Funtouch / OriginOS): enable High background power consumption and Autostart in iManager / App Info.</string>
+    <string name="oem_guide_huawei">On Huawei / Honor (EMUI / MagicOS): go to Settings → Battery → App launch → disable Manage automatically for VetoRing and enable all 3 manual toggles.</string>
+    <string name="oem_guide_generic">Go to App Info → Battery and select \"Unrestricted\" so Android never delays or kills the screening service.</string>
+
+    <!-- Rationale dialog -->
+    <string name="rationale_why_title">Why VetoRing asks for this</string>
+    <string name="rationale_privacy_note">100% local on your phone. No internet permission, no ads, no cloud tracking.</string>
+    <string name="rationale_continue">Continue</string>
+    <string name="rationale_cancel">Not now</string>
+
+    <!-- Onboarding Banner -->
+    <string name="onboarding_title">Welcome to VetoRing</string>
+    <string name="onboarding_body">VetoRing needs to be your call screening app to work natively on your phone without replacing your dialer app. All other permissions are optional.</string>
+    <string name="onboarding_start_btn">Set VetoRing as default app</string>
+
+    <!-- About -->
+    <string name="about_version_format">Version %1$s (%2$d)</string>
+    <string name="about_privacy_summary" formatted="false">Offline-first design: VetoRing does not even declare INTERNET permission in its manifest. 100% free app with no ads and no subscriptions.</string>
+    <string name="settings_website_btn">Official website (vetoring.app)</string>
+
+    <!-- Appearance, Theme & Language -->
+    <string name="settings_appearance_section">Appearance, theme &amp; language</string>
+    <string name="settings_language_title">App language</string>
+    <string name="settings_language_desc">Follows your phone\'s language by default, or pick one of the built-in languages.</string>
+    <string name="settings_language_system">System default</string>
+    <string name="settings_dynamic_color_title">Color palette</string>
+    <string name="settings_dynamic_color_desc">Automatically follows Light and Dark system theme. Choose between VetoRing Coral or your wallpaper\'s Dynamic Colors (Material You).</string>
+    <string name="settings_dynamic_color_palette_vetoring">VetoRing Coral</string>
+    <string name="settings_dynamic_color_palette_system">Dynamic color</string>
+    <string name="settings_dynamic_color_android12_note">Dynamic colors require Android 12 or newer; VetoRing Coral is used on Android 11.</string>
+
+    <!-- History retention -->
+    <string name="settings_history_section">Call History &amp; Retention</string>
+    <string name="settings_retention_title">Keep history for</string>
+    <string name="settings_retention_desc">Automatically removes older VetoRing call records after the selected period.</string>
+    <string name="settings_retention_7d">7 days</string>
+    <string name="settings_retention_30d">30 days</string>
+    <string name="settings_retention_90d">90 days</string>
+    <string name="settings_retention_1y">1 year</string>
+    <string name="settings_retention_unlimited">Unlimited</string>
+    <string name="settings_clear_history_btn">Clear history now</string>
+
+    <!-- Local JSON backup -->
+    <string name="settings_backup_section">Local Backup (JSON)</string>
+    <string name="settings_backup_title">Rules, schedules &amp; lists</string>
+    <string name="settings_backup_desc">Export or restore your Global/SIM rules, schedules, and Blacklist/Whitelist in a local JSON file. No cloud required.</string>
+    <string name="settings_backup_export_btn">Export JSON</string>
+    <string name="settings_backup_import_btn">Import JSON</string>
+    <string name="settings_backup_export_ok">Backup exported successfully.</string>
+    <string name="settings_backup_export_err">Could not export backup file.</string>
+    <string name="settings_backup_import_ok">Backup restored successfully.</string>
+    <string name="settings_backup_import_err">Invalid or unreadable backup JSON file.</string>
+    <string name="settings_backup_confirm_title">Restore backup?</string>
+    <plurals name="backup_count_scopes">
+        <item quantity="one">%d scope</item>
+        <item quantity="other">%d scopes</item>
+    </plurals>
+    <plurals name="backup_count_schedules">
+        <item quantity="one">%d schedule</item>
+        <item quantity="other">%d schedules</item>
+    </plurals>
+    <plurals name="backup_count_list_entries">
+        <item quantity="one">%d list entry</item>
+        <item quantity="other">%d list entries</item>
+    </plurals>
+    <!-- %1$s is the formatted plural count of scopes, %2$s of schedules, %3$s of list entries -->
+    <string name="settings_backup_confirm_body">This file contains %1$s, %2$s, and %3$s. Restoring it will replace your current VetoRing rules and lists.</string>
+    <string name="settings_backup_confirm_yes">Restore</string>
+
+    <!-- First-launch Onboarding Wizard -->
+    <string name="onboarding_step_badge">Step %1$d of %2$d</string>
+    <string name="onboarding_welcome_title">Private call filtering</string>
+    <string name="onboarding_welcome_desc">VetoRing lets you filter and block incoming calls before your phone rings.</string>
+    <string name="onboarding_privacy_chip_offline">100% private – No internet access</string>
+    <string name="onboarding_privacy_chip_nolog">Never reads system call log</string>
+    <string name="onboarding_privacy_chip_sim">Independent rules per SIM card</string>
+    <string name="onboarding_privacy_chip_schedule">Filter by schedule and day</string>
+    <string name="onboarding_privacy_chip_repeat">Avoid missing important calls (repeat-call mode)</string>
+    <string name="onboarding_privacy_chip_free">No ads, no subscriptions, 100% free</string>
+    <string name="onboarding_role_step_title">Enable Call Screening</string>
+    <string name="onboarding_role_step_desc">Android requires assigning VetoRing as your Caller ID &amp; spam app so it can evaluate incoming calls in real time.</string>
+    <string name="onboarding_optional_step_title">Optional Permissions &amp; Battery</string>
+    <string name="onboarding_optional_step_desc">Grant only what you need. You can change any of these later in Settings.</string>
+    <string name="onboarding_battery_hint">Recommended: set battery usage to Unrestricted so your manufacturer never delays call screening.</string>
+    <string name="onboarding_next_btn">Next</string>
+    <string name="onboarding_back_btn">Back</string>
+    <string name="onboarding_skip_btn">Skip</string>
+    <string name="onboarding_finish_btn">Start using VetoRing</string>
+    <string name="settings_reopen_onboarding_btn">Show welcome setup again</string>
+</resources>

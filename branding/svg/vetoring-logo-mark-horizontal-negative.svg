@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 120" width="2048" height="633" fill="none">
+  <title>VetoRing Mark + Wordmark — Negative (Dark Backgrounds)</title>
+  <path d="M 54.59 78.63 L 52.07 84.86 A 4.48 4.48 22.00 0 1 45.86 87.19 A 44.37 44.37 22.00 0 1 30.50 73.56 A 43.72 43.72 22.00 0 1 23.06 56.05 A 44.37 44.37 22.00 0 1 23.96 35.45 A 4.48 4.48 22.00 0 1 29.93 32.59 L 36.17 35.11 A 4.48 4.48 22.00 0 1 38.88 40.36 A 28.79 28.79 22.00 0 0 37.98 46.79 A 4.48 4.48 22.00 0 1 35.27 50.80 L 31.56 52.37 A 35.87 35.87 22.00 0 0 38.99 69.88 L 42.70 68.31 A 4.48 4.48 22.00 0 1 47.47 69.15 A 28.79 28.79 22.00 0 0 52.72 72.96 A 4.48 4.48 22.00 0 1 54.59 78.63 Z" fill="#E4E7ED" stroke="#E4E7ED" stroke-width="2.02" stroke-linejoin="round" />
+  <path d="M 61.94 50.19 A 15.93 15.93 0 0 1 61.94 69.81" fill="none" stroke="#E4E7ED" stroke-width="5.31" stroke-linecap="round" stroke-opacity="0.62" />
+  <path d="M 70.17 42.56 A 27.14 27.14 0 0 1 70.17 77.44" fill="none" stroke="#E4E7ED" stroke-width="5.31" stroke-linecap="round" stroke-opacity="0.34" />
+  <rect x="87.73" y="36.40" width="9.20" height="47.20" rx="4.60" fill="#FF7348" />
+  <text x="122" y="79" font-family="'Liberation Sans', 'DejaVu Sans', Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.2" fill="#E4E7ED">Veto<tspan fill="#FF7348">Ring</tspan></text>
+</svg>

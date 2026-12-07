@@ -1,0 +1,73 @@
+# Gradle / Android build outputs
+.gradle/
+.kotlin/
+build/
+*/build/
+captures/
+outputs/
+lint/
+proguard/
+*.apk
+*.ap_
+*.aab
+*.aar
+*.dex
+*.class
+
+# Local configuration & signing keys
+local.properties
+keystore.properties
+signing/
+*.jks
+*.keystore
+*.pepk
+*.p12
+*.pem
+
+# IntelliJ / Android Studio / Editors
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.externalNativeBuild/
+.cxx/
+*.swp
+*.swo
+*.bak
+*~
+
+# JVM / Kotlin / Python runtime caches & crash dumps
+hs_err_pid*
+replay_pid*
+*.hprof
+__pycache__/
+*.py[cod]
+
+# OS files (macOS / Windows)
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Local agent memory, internal project docs, temp merges & debug/backup files
+GEMINI.md
+AGENTS.md
+CLAUDE.md
+.cursor/
+docs/PROJECT_GUIDE.md
+docs/ROADMAP.md
+*.local.md
+/*.txt
+vetoring-debug-*.txt
+vetoring-backup-*.json
+*.log
+*.tmp
+*.orig
+*.rej
+
+# Keep Fastlane metadata text files tracked
+!fastlane/metadata/**/*.txt

@@ -1,0 +1,1 @@
+Offline call blocker with per-SIM rules. No internet, no ads, no tracking.

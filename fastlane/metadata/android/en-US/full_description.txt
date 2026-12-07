@@ -1,0 +1,31 @@
+VetoRing is a 100% offline, open-source (GPL-3.0) Android call screener built with Material 3 Expressive and designed around strict privacy.
+
+It uses Android's official CallScreeningService API so you keep using your favorite default dialer while VetoRing screens incoming calls quietly in the background—without ever requesting INTERNET or READ_CALL_LOG permissions.
+
+Key Features:
+
+• Global or Per-SIM / eSIM Screening
+Apply unified Global rules across your phone or configure completely independent rules, block actions, repeat-call exceptions, and schedules for SIM 1, SIM 2, and detected eSIM profiles.
+
+• Flexible Blocking & Smart Exceptions
+Block hidden/private numbers, Blacklist entries, or all incoming calls while allowing exceptions for your Contacts, Whitelist entries, or urgent repeat callers (e.g., N calls within an MM:SS window).
+
+• Multiple Schedules per Profile
+Set independent active time windows (such as work hours, nights, or weekends, including overnight ranges) for Global or each individual SIM/eSIM.
+
+• Wildcards & Conflict-Free Lists
+Manage Blacklist and Whitelist rules with exact numbers, prefixes, suffixes, substring matches, or wildcards (*). Import from Contacts or VetoRing history with automatic conflict prevention.
+
+• Built-in Rule Simulator & Local Call History
+Test any phone number, SIM slot, contact state, repeat-call count, and weekday/time before saving. Inspect VetoRing's local call history with instant search, result/SIM filters, one-tap "+ Whitelist / + Blacklist" actions, and configurable auto-retention (7 days to Unlimited).
+
+• Local JSON Backup & Material 3 Expressive UI
+Export or restore your rules, schedules, and lists to a local JSON file via Android's file picker—zero cloud involved. Automatically adapts to Light and Dark system themes with VetoRing Coral or optional Material You Dynamic Colors.
+
+Minimal Permissions On Demand:
+- Required: Default Caller ID & spam app role (ROLE_CALL_SCREENING).
+- Optional (only requested if you enable the feature): Read phone state/numbers (per-SIM rules), Contacts ("Don't block my Contacts" / import), Notifications (quiet veto alerts).
+- Never requested: INTERNET, READ_CALL_LOG, accounts, ads, or analytics.
+
+Website: https://vetoring.app/
+Support & Contact: hello@velkipo.dev
