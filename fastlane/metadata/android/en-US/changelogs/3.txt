@@ -1,0 +1,2 @@
+Release candidate 1.0.1:
+- Exclude encrypted Google dependency metadata from APKs for F-Droid and reproducible builds (kept in Play AAB bundles)

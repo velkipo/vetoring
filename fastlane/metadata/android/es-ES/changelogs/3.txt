@@ -1,0 +1,2 @@
+Versión candidata 1.0.1:
+- Excluye el bloque cifrado de dependencias de Google en los APK para compatibilidad con F-Droid y compilaciones reproducibles (se mantiene en el AAB de Google Play)
