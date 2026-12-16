@@ -1,0 +1,286 @@
+name: Release Checksums
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to generate checksums for (e.g. v1.0.0)"
+        required: true
+        type: string
+      overwrite:
+        description: "Regenerate and overwrite existing .sha256 assets"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: release-checksums-${{ github.repository }}-${{ github.event.release.tag_name || inputs.release_tag }}
+  cancel-in-progress: false
+
+jobs:
+  checksums:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+
+    steps:
+      - name: Generate and upload SHA-256 release checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          EVENT_RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_RELEASE_TAG: ${{ inputs.release_tag }}
+          INPUT_OVERWRITE: ${{ inputs.overwrite }}
+          ASSET_PATTERNS: "*.apk"
+          EXPECTED_SIGNER_SHA256: "1E:52:AC:AF:23:6C:23:45:1E:03:B6:4E:6C:59:80:36:3C:EE:67:D0:0D:AC:95:B1:20:4A:62:75:0F:89:42:BC"
+        run: |
+          python3 - <<'PY'
+          from __future__ import annotations
+
+          import fnmatch
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import shutil
+          import subprocess
+          import sys
+          from urllib.parse import quote
+
+          WORK_DIR = Path("/tmp/release-checksums")
+
+
+          def run_cmd(cmd: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
+              res = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, check=False)
+              if res.returncode != 0:
+                  raise RuntimeError(
+                      f"Command failed ({res.returncode}): {' '.join(cmd)}\n"
+                      f"stdout: {res.stdout.strip()}\nstderr: {res.stderr.strip()}"
+                  )
+              return res
+
+
+          def download_asset(repo: str, asset_id: int, dest: Path) -> None:
+              cmd = [
+                  "gh",
+                  "api",
+                  "-H",
+                  "Accept: application/octet-stream",
+                  f"repos/{repo}/releases/assets/{asset_id}",
+              ]
+              with dest.open("wb") as fh:
+                  res = subprocess.run(cmd, stdout=fh, stderr=subprocess.PIPE, check=False)
+              if res.returncode != 0:
+                  dest.unlink(missing_ok=True)
+                  raise RuntimeError(
+                      f"Failed to download asset {asset_id} -> {dest.name} ({res.returncode}): "
+                      f"{res.stderr.decode('utf-8', errors='replace').strip()}"
+                  )
+
+
+          def compute_sha256(path: Path) -> str:
+              digest = hashlib.sha256()
+              with path.open("rb") as fh:
+                  for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+                      digest.update(chunk)
+              return digest.hexdigest()
+
+
+          def parse_patterns(raw: str) -> list[str]:
+              return [p.strip() for p in re.split(r"[\s,]+", raw.strip()) if p.strip()]
+
+
+          def normalize_hex_fp(fp: str) -> str:
+              return re.sub(r"[^0-9A-Fa-f]", "", fp).upper()
+
+
+          def find_apksigner() -> Path | None:
+              which_path = shutil.which("apksigner")
+              if which_path:
+                  return Path(which_path)
+
+              sdk_roots = [
+                  os.environ.get("ANDROID_HOME", "").strip(),
+                  os.environ.get("ANDROID_SDK_ROOT", "").strip(),
+                  "/usr/local/lib/android/sdk",
+              ]
+              for root_str in sdk_roots:
+                  if not root_str:
+                      continue
+                  build_tools = Path(root_str) / "build-tools"
+                  if not build_tools.is_dir():
+                      continue
+                  candidates = sorted(build_tools.glob("*/apksigner"), reverse=True)
+                  for candidate in candidates:
+                      if candidate.is_file():
+                          return candidate
+              return None
+
+
+          def verify_apk_signature(apk_path: Path, repo: str, expected_fp: str) -> str:
+              apksigner = find_apksigner()
+              if apksigner is None:
+                  print(f"::warning::apksigner not found; skipped APK signature check for {apk_path.name}.")
+                  return "skipped (apksigner unavailable)"
+
+              res = run_cmd([str(apksigner), "verify", "--print-certs", str(apk_path)])
+              digests = [
+                  normalize_hex_fp(m.group(1))
+                  for m in re.finditer(r"SHA-256 digest:\s*([0-9a-fA-F:]+)", res.stdout)
+              ]
+              if not digests:
+                  raise RuntimeError(f"apksigner did not report a SHA-256 signer digest for {apk_path.name}.")
+
+              expected_norm = normalize_hex_fp(expected_fp)
+              if repo.lower().startswith("velkipo/") and expected_norm:
+                  if expected_norm not in digests:
+                      raise RuntimeError(
+                          f"Signing certificate mismatch for {apk_path.name}: "
+                          f"got {digests}, expected {expected_norm}."
+                      )
+                  return "verified (official certificate)"
+              return "verified (apksigner ok)"
+
+
+          def main() -> int:
+              repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+              event_name = os.environ.get("GITHUB_EVENT_NAME", "").strip()
+              if event_name == "workflow_dispatch":
+                  tag = os.environ.get("INPUT_RELEASE_TAG", "").strip()
+                  overwrite = os.environ.get("INPUT_OVERWRITE", "false").strip().lower() == "true"
+              else:
+                  tag = os.environ.get("EVENT_RELEASE_TAG", "").strip()
+                  overwrite = False
+
+              patterns = parse_patterns(os.environ.get("ASSET_PATTERNS", "*.apk"))
+              expected_signer = os.environ.get("EXPECTED_SIGNER_SHA256", "").strip()
+
+              if not repo:
+                  raise RuntimeError("GITHUB_REPOSITORY is not set.")
+              if not tag:
+                  raise RuntimeError("RELEASE_TAG is empty.")
+              if not patterns:
+                  raise RuntimeError("ASSET_PATTERNS is empty.")
+
+              rel_res = run_cmd([
+                  "gh",
+                  "api",
+                  f"repos/{repo}/releases/tags/{quote(tag, safe='')}",
+              ])
+              release_data = json.loads(rel_res.stdout)
+              assets = release_data.get("assets") or []
+              assets_by_name = {a["name"]: a for a in assets if a.get("name")}
+              matching_names = sorted({
+                  name
+                  for name in assets_by_name
+                  if any(fnmatch.fnmatch(name, pat) for pat in patterns)
+              })
+
+              if not matching_names:
+                  print(f"No assets matching {patterns} in {repo}@{tag}; skipping checksum generation.")
+                  return 0
+
+              if WORK_DIR.exists():
+                  shutil.rmtree(WORK_DIR)
+              WORK_DIR.mkdir(parents=True, exist_ok=True)
+
+              uploaded: list[tuple[str, str, str, str]] = []
+              kept: list[tuple[str, str]] = []
+
+              try:
+                  for name in matching_names:
+                      asset = assets_by_name[name]
+                      checksum_name = f"{name}.sha256"
+                      existing_checksum = assets_by_name.get(checksum_name)
+                      api_digest = str(asset.get("digest") or "")
+                      api_sha256 = (
+                          api_digest.split(":", 1)[1].strip().lower()
+                          if api_digest.startswith("sha256:")
+                          else ""
+                      )
+
+                      needs_upload = overwrite or existing_checksum is None
+                      reason = "overwrite requested" if overwrite else "missing"
+
+                      if not needs_upload and existing_checksum is not None:
+                          if api_sha256:
+                              existing_path = WORK_DIR / f"existing-{checksum_name}"
+                              download_asset(repo, int(existing_checksum["id"]), existing_path)
+                              existing_text = existing_path.read_text(encoding="utf-8", errors="replace")
+                              expected_line = f"{api_sha256}  {name}\n"
+                              if existing_text == expected_line:
+                                  kept.append((checksum_name, api_sha256))
+                                  print(f"Verified existing {checksum_name} matches {name} ({api_sha256}).")
+                                  continue
+                              needs_upload = True
+                              reason = "stale checksum replaced"
+                          else:
+                              needs_upload = True
+                              reason = "no API digest; verifying asset"
+
+                      asset_path = WORK_DIR / name
+                      download_asset(repo, int(asset["id"]), asset_path)
+                      if not asset_path.is_file():
+                          raise RuntimeError(f"Expected downloaded asset missing: {asset_path}")
+
+                      sig_status = "n/a"
+                      if name.lower().endswith(".apk"):
+                          sig_status = verify_apk_signature(asset_path, repo, expected_signer)
+
+                      sha256 = compute_sha256(asset_path)
+                      expected_line = f"{sha256}  {name}\n"
+                      if not overwrite and existing_checksum is not None:
+                          existing_path = WORK_DIR / f"existing-{checksum_name}"
+                          if not existing_path.is_file():
+                              download_asset(repo, int(existing_checksum["id"]), existing_path)
+                          if existing_path.read_text(encoding="utf-8", errors="replace") == expected_line:
+                              kept.append((checksum_name, sha256))
+                              print(f"Verified existing {checksum_name} ({sig_status}).")
+                              continue
+                          reason = "stale checksum replaced"
+
+                      checksum_path = WORK_DIR / checksum_name
+                      checksum_path.write_text(expected_line, encoding="utf-8")
+                      run_cmd(["sha256sum", "-c", checksum_name], cwd=WORK_DIR)
+                      uploaded.append((checksum_name, sha256, sig_status, reason))
+
+                  if uploaded:
+                      run_cmd([
+                          "gh",
+                          "release",
+                          "upload",
+                          tag,
+                          *[str(WORK_DIR / fname) for fname, _, _, _ in uploaded],
+                          "--repo",
+                          repo,
+                          "--clobber",
+                      ])
+
+                  summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "").strip()
+                  if summary_path:
+                      lines = [f"## Release Checksums (`{repo}@{tag}`)", ""]
+                      for fname, digest, sig_status, reason in uploaded:
+                          lines.append(
+                              f"- Uploaded `{fname}` (`{digest}`) — {reason}; signature: {sig_status}"
+                          )
+                      for fname, digest in kept:
+                          lines.append(f"- Kept `{fname}` (`{digest}`) — verified up to date")
+                      Path(summary_path).write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+                  print(
+                      f"Completed checksums for {repo}@{tag}: "
+                      f"{len(uploaded)} uploaded, {len(kept)} kept."
+                  )
+                  return 0
+              finally:
+                  if WORK_DIR.exists():
+                      shutil.rmtree(WORK_DIR, ignore_errors=True)
+
+
+          sys.exit(main())
+          PY

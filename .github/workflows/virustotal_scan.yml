@@ -22,6 +22,7 @@ concurrency:
 jobs:
   virustotal:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
 
@@ -30,8 +31,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.event.release.tag_name }}
-          FORCE_RESCAN: ${{ github.event_name == 'workflow_dispatch' && inputs.force_rescan || 'false' }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          EVENT_RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_RELEASE_TAG: ${{ inputs.release_tag }}
+          INPUT_FORCE_RESCAN: ${{ inputs.force_rescan }}
           ASSET_PATTERNS: "*.apk"
           VT_API_KEY: ${{ secrets.VT_API_KEY || secrets.VIRUS_TOTAL_API_KEY }}
         run: |
@@ -55,7 +58,7 @@ jobs:
 
           MIN_INTERVAL = 60.0
           MAX_DIRECT_UPLOAD_BYTES = 32 * 1024 * 1024
-          MAX_POLL_ATTEMPTS = 10
+          MAX_POLL_ATTEMPTS = 12
           MAX_RETRIES = 2
           VT_API_BASE = "https://www.virustotal.com/api/v3"
           ASSETS_DIR = Path("/tmp/vt-assets")
@@ -344,11 +347,34 @@ jobs:
               return [p.strip() for p in re.split(r"[\s,]+", raw.strip()) if p.strip()]
 
 
+          def download_asset(repo: str, asset_id: int, dest: Path) -> None:
+              cmd = [
+                  "gh",
+                  "api",
+                  "-H",
+                  "Accept: application/octet-stream",
+                  f"repos/{repo}/releases/assets/{asset_id}",
+              ]
+              with dest.open("wb") as fh:
+                  res = subprocess.run(cmd, stdout=fh, stderr=subprocess.PIPE, check=False)
+              if res.returncode != 0:
+                  dest.unlink(missing_ok=True)
+                  raise RuntimeError(
+                      f"Failed to download asset {asset_id} -> {dest.name} ({res.returncode}): "
+                      f"{res.stderr.decode('utf-8', errors='replace').strip()}"
+                  )
+
+
           def main() -> int:
               repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
-              tag = os.environ.get("RELEASE_TAG", "").strip()
+              event_name = os.environ.get("GITHUB_EVENT_NAME", "").strip()
+              if event_name == "workflow_dispatch":
+                  tag = os.environ.get("INPUT_RELEASE_TAG", "").strip()
+                  force_rescan = os.environ.get("INPUT_FORCE_RESCAN", "false").strip().lower() == "true"
+              else:
+                  tag = os.environ.get("EVENT_RELEASE_TAG", "").strip()
+                  force_rescan = False
               api_key = os.environ.get("VT_API_KEY", "").strip()
-              force_rescan = os.environ.get("FORCE_RESCAN", "false").strip().lower() == "true"
               patterns = parse_patterns(os.environ.get("ASSET_PATTERNS", "*.apk"))
 
               if not repo:
@@ -371,10 +397,11 @@ jobs:
               ])
               release_data = json.loads(rel_res.stdout)
               assets = release_data.get("assets") or []
+              assets_by_name = {a["name"]: a for a in assets if a.get("name")}
               matching_names = sorted({
-                  a["name"]
-                  for a in assets
-                  if any(fnmatch.fnmatch(a["name"], pat) for pat in patterns)
+                  name
+                  for name in assets_by_name
+                  if any(fnmatch.fnmatch(name, pat) for pat in patterns)
               })
 
               if not matching_names:
@@ -386,24 +413,9 @@ jobs:
               ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
               try:
-                  active_patterns = [
-                      pat for pat in patterns
-                      if any(fnmatch.fnmatch(name, pat) for name in matching_names)
-                  ]
                   print(f"Downloading {len(matching_names)} asset(s) for {repo}@{tag}...")
-                  for pat in active_patterns:
-                      run_cmd([
-                          "gh",
-                          "release",
-                          "download",
-                          tag,
-                          "--repo",
-                          repo,
-                          "--pattern",
-                          pat,
-                          "--dir",
-                          str(ASSETS_DIR),
-                      ])
+                  for name in matching_names:
+                      download_asset(repo, int(assets_by_name[name]["id"]), ASSETS_DIR / name)
 
                   asset_files = sorted(
                       (ASSETS_DIR / name for name in matching_names if (ASSETS_DIR / name).is_file()),
