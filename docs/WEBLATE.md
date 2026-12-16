@@ -34,9 +34,10 @@ App language switcher support is driven by `app/src/main/res/xml/locales_config.
 
 ## 3. Exact Weblate Component Configuration
 
-When creating the project on Weblate (for example on Hosted Weblate under GNU GPL-3.0), configure the repository URL and these three components (Components 2 and 3 can reuse Component 1's repository via `weblate://<project-slug>/vetoring-app`):
+When creating the project on Weblate (for example on Hosted Weblate under GNU GPL-3.0), configure the repository URL and these three components (Components 2 and 3 can reuse Component 1's repository via `weblate://<project-slug>/app`), plus the project glossary (`https://hosted.weblate.org/projects/vetoring/glossary/`):
 
-### Component 1: `vetoring-app` (Android UI Strings)
+### Component 1: `app` (Android UI Strings)
+- **URL:** `https://hosted.weblate.org/projects/vetoring/app/`
 - **File format:** `Android String Resource` (`aresource`)
 - **File mask:** `app/src/main/res/values-*/strings.xml`
 - **Monolingual base language file:** `app/src/main/res/values/strings.xml`
@@ -46,7 +47,8 @@ When creating the project on Weblate (for example on Hosted Weblate under GNU GP
   - *Squash Git commits* (per author/language)
   - *Cleanup translation files*
 
-### Component 2: `store-metadata` (Fastlane / Google Play)
+### Component 2: `app-store` (Fastlane / Google Play)
+- **URL:** `https://hosted.weblate.org/projects/vetoring/app-store/`
 - **File format:** `App store metadata files` (`appstore`)
 - **File mask:** `fastlane/metadata/android/*`
 - **Monolingual base language file:** `fastlane/metadata/android/en-US`
@@ -55,6 +57,7 @@ When creating the project on Weblate (for example on Hosted Weblate under GNU GP
 - **Optional check / key filter:** Mark older `changelogs/*.txt` keys read-only via Weblate key filters if you only want translators focusing on the latest changelog and store descriptions.
 
 ### Component 3: `readme` (Documentation)
+- **URL:** `https://hosted.weblate.org/projects/vetoring/readme/`
 - **File format:** `Markdown file` (`markdown`)
 - **File mask:** `README.*.md`
 - **Monolingual base language file:** `README.md`
@@ -67,7 +70,7 @@ The repository root includes `.weblate` pointing `wlc` to the live project (`htt
 ```ini
 [weblate]
 url = https://hosted.weblate.org/api/
-translation = vetoring/vetoring-app
+translation = vetoring/app
 ```
 
 ---

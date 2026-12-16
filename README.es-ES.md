@@ -92,7 +92,7 @@ Si no existe `keystore.properties` en la raíz, Gradle compila igualmente artefa
 
 ## Traducciones y colaboración
 
-[![Estado de traducción](https://hosted.weblate.org/widget/vetoring/vetoring-app/svg-badge.svg)](https://hosted.weblate.org/projects/vetoring/)
+[![Estado de traducción](https://hosted.weblate.org/widget/vetoring/app/svg-badge.svg)](https://hosted.weblate.org/projects/vetoring/)
 
 Las traducciones comunitarias son bienvenidas. VetoRing utiliza [**Hosted Weblate**](https://hosted.weblate.org/projects/vetoring/) para su localización continua (consulta la guía de configuración y revisión en [`docs/WEBLATE.md`](docs/WEBLATE.md)):
 

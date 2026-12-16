@@ -92,7 +92,7 @@ If `keystore.properties` is not present in the root directory, Gradle still buil
 
 ## Translations & Contributing
 
-[![Translation Status](https://hosted.weblate.org/widget/vetoring/vetoring-app/svg-badge.svg)](https://hosted.weblate.org/projects/vetoring/)
+[![Translation Status](https://hosted.weblate.org/widget/vetoring/app/svg-badge.svg)](https://hosted.weblate.org/projects/vetoring/)
 
 Community translations are welcome! VetoRing uses [**Hosted Weblate**](https://hosted.weblate.org/projects/vetoring/) for continuous localization (see [`docs/WEBLATE.md`](docs/WEBLATE.md) for component setup and validation):
 
