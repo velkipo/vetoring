@@ -1,0 +1,50 @@
+name: Bug report
+description: Report an unexpected issue or defect in VetoRing
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Recommended:** If you have diagnostic logs or screenshots, please submit your report via the official anonymized web form: https://vetoring.app/report
+        **Privacy reminder:** Never upload personal information here (real phone numbers, private IPs, email addresses, account IDs, or unredacted diagnostic logs).
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Version shown inside Settings / About (e.g. 1.0.2)
+      placeholder: "1.0.2"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device and OS version
+      description: Device model, Android version, and SIM configuration (Single SIM, Dual SIM, or eSIM)
+      placeholder: "e.g. Pixel / Android 16, Dual SIM + eSIM"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the issue and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap / select ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: Privacy check
+      options:
+        - label: I confirm this report and any attached screenshots/logs contain no personal or private data.
+          required: true

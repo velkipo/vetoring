@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Official Web Report Form (Recommended for Logs)
+    url: https://vetoring.app/report
+    about: Submit bug reports or anonymized diagnostic files securely via the official web form.
+  - name: Translations (Hosted Weblate)
+    url: https://hosted.weblate.org/projects/vetoring/
+    about: Help translate VetoRing into your language using Hosted Weblate.
+  - name: Security Vulnerability
+    url: https://github.com/velkipo/vetoring/security/advisories/new
+    about: Please report security vulnerabilities privately instead of opening a public issue.

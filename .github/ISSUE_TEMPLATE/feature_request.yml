@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest an improvement or new capability for VetoRing
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Note: Projects under `velkipo_` strictly prioritize minimal permissions (no `INTERNET` or `READ_CALL_LOG`), zero tracking, zero analytics, and 100% open-source libraries. Requests requiring intrusive permissions or network access will generally be declined.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What would you like to see added or improved?
+      description: Describe the use case and why it would be helpful.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Offline / minimal-permission considerations
+      description: Optional notes on how this could work locally without extra permissions or external services.
+    validations:
+      required: false
