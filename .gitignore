@@ -1,70 +1,99 @@
-# Gradle / Android build outputs
+# Local documentation & planning files
+AGENTS.md
+PROJECT_GUIDE.md
+ROADMAP.md
+HISTORY.md
+*.local.md
+
+# Operating systems (macOS, Windows, Linux)
+.DS_Store
+**/.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+.navigation/
+.externalNativeBuild/
+.cxx/
+*.swp
+*.swo
+*.sublime-workspace
+*.sublime-project
+
+# Environment, secrets & local certificates
+.env
+.env.*
+*.local
+local.properties
+keystore.properties
+*.properties.local
+signing/
+secrets/
+*.secret
+*-credentials.json
+*.jks
+*.keystore
+*.pepk
+*.p12
+*.pfx
+*.pem
+*.pk8
+*.key
+*.crt
+*.cer
+*.der
+
+# Gradle, Android build & Python caches
 .gradle/
 .kotlin/
 build/
-*/build/
+**/build/
+out/
 captures/
 outputs/
 lint/
 proguard/
+lint-results*.html
+lint-results*.xml
 *.apk
 *.ap_
 *.aab
 *.aar
 *.dex
 *.class
-
-# Local configuration & signing keys
-local.properties
-keystore.properties
-signing/
-*.jks
-*.keystore
-*.pepk
-*.p12
-*.pem
-
-# IntelliJ / Android Studio / Editors
-.idea/
-.vscode/
-*.iml
-*.ipr
-*.iws
-.externalNativeBuild/
-.cxx/
-*.swp
-*.swo
-*.bak
-*~
-
-# JVM / Kotlin / Python runtime caches & crash dumps
+*.hprof
 hs_err_pid*
 replay_pid*
-*.hprof
 __pycache__/
 *.py[cod]
 
-# OS files (macOS / Windows)
-.DS_Store
-.AppleDouble
-.LSOverride
-._*
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-
-# Local agent memory, internal project docs, temp merges & debug/backup files
-GEMINI.md
-AGENTS.md
-CLAUDE.md
-.cursor/
-docs/PROJECT_GUIDE.md
-docs/ROADMAP.md
-*.local.md
+# Logs, backups & temporary files
 /*.txt
 vetoring-debug-*.txt
 vetoring-backup-*.json
+logs/
 *.log
+*.bak
 *.tmp
 *.orig
 *.rej
