@@ -17,14 +17,14 @@ val keystoreProperties = Properties().apply {
 
 android {
     namespace = "dev.velkipo.vetoring"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "dev.velkipo.vetoring"
         minSdk = 30
-        targetSdk = 35
-        versionCode = 3
-        versionName = "1.0.1"
+        targetSdk = 36
+        versionCode = 10002
+        versionName = "1.0.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
