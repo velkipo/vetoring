@@ -75,7 +75,7 @@ Solo es obligatorio el rol de identificador y filtro de llamadas. El resto son o
 
 ## Compilación y pruebas en local
 
-- **Requisitos:** Android 11+ (`minSdk = 30`, `compileSdk = 35`, `targetSdk = 35`), **OpenJDK 17** y Android SDK (`platforms;android-35`, `build-tools;35.0.0`).
+- **Requisitos:** Android 11+ (`minSdk = 30`, `compileSdk = 36`, `targetSdk = 36`), **OpenJDK 17** y Android SDK (`platforms;android-36`).
 - Clona el repositorio y configura `local.properties` (o `ANDROID_HOME`) apuntando a tu Android SDK:
 
 ```bash
@@ -104,9 +104,23 @@ Para mantener coherencia en toda la interfaz, redacta siempre en **lenguaje neut
 
 ---
 
+## Distribución abierta, accesibilidad y estándares
+
+- **Keep Android Open:** VetoRing apoya la distribución abierta en Android y la libertad de instalar software desde fuentes independientes. Más información en [keepandroidopen.org](https://keepandroidopen.org/).
+- **Distribución abierta (`DMA`):** VetoRing se distribuye con APKs reproducibles (sin metadatos cifrados de Google) en GitHub Releases y F-Droid además de Google Play, sin bloqueos del instalador.
+- **Accesibilidad:** diseñada buscando el máximo nivel práctico de accesibilidad universal, alineándose voluntariamente con la norma europea **UNE-EN 301 549**, el **Acta Europea de Accesibilidad (`EAA`, Directiva `2019/882` / Ley `11/2023`)**, **WCAG 2.2 AA/AAA** y las guías **W3C COGA**.
+- **Seguridad y alineación voluntaria con `CRA`:** aunque el software libre no comercial está exento de obligaciones mercantiles bajo la **Ley de Ciberresiliencia Europea (`CRA`, Reglamento (UE) `2024/2847`)**, VetoRing adopta voluntariamente sus buenas prácticas técnicas (seguridad por diseño, permisos mínimos offline, sumas SHA-256, binarios firmados y reporte privado de vulnerabilidades).
+
+---
+
 ## Documentación, privacidad y licencia
 
+- **Registro de cambios:** [`CHANGELOG.md`](CHANGELOG.md)
 - **Guía de localización / Weblate:** [`docs/WEBLATE.md`](docs/WEBLATE.md)
 - **Política de privacidad:** [`PRIVACY.md`](PRIVACY.md) · [`https://vetoring.app/privacy`](https://vetoring.app/privacy)
 - **Licencia:** [`LICENSE`](LICENSE) (GNU GPL-3.0)
 - **Web oficial y contacto:** [`https://vetoring.app/`](https://vetoring.app/) · `hello@velkipo.dev`
+
+---
+
+*Esta es una traducción del documento original en inglés ([`README.md`](README.md)). En caso de discrepancia o duda, prevalece la versión en inglés.*

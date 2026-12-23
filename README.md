@@ -75,7 +75,7 @@ Only the Android Call Screening role is required. All other permissions are stri
 
 ## Building from Source
 
-- **Requirements:** Android 11+ (`minSdk = 30`, `compileSdk = 35`, `targetSdk = 35`), **OpenJDK 17**, and Android SDK (`platforms;android-35`, `build-tools;35.0.0`).
+- **Requirements:** Android 11+ (`minSdk = 30`, `compileSdk = 36`, `targetSdk = 36`), **OpenJDK 17**, and Android SDK (`platforms;android-36`).
 - Clone the repository and configure `local.properties` (or `ANDROID_HOME`) pointing to your Android SDK:
 
 ```bash
@@ -104,8 +104,18 @@ When translating, please keep wording **gender-neutral and inclusive** without a
 
 ---
 
+## Open Distribution, Accessibility & Standards
+
+- **Keep Android Open:** VetoRing supports open Android app distribution and users' freedom to install software from independent sources. Learn more at [keepandroidopen.org](https://keepandroidopen.org/).
+- **Open Distribution (`DMA`):** VetoRing is published with reproducible APK builds (without encrypted Google dependency metadata) via GitHub Releases and F-Droid alongside Google Play, with no automatic installer restrictions.
+- **Accessibility:** Designed to aim for the highest practical level of universal accessibility, voluntarily aligning with European standard **UNE-EN 301 549**, the **European Accessibility Act (EAA, Directive 2019/882 / Spain Law 11/2023)**, **WCAG 2.2 AA/AAA**, and **W3C COGA** guidelines.
+- **Security & Voluntary `CRA` Alignment:** Although purely non-commercial free software is exempt from commercial obligations under the **EU Cyber Resilience Act (CRA, Regulation (EU) 2024/2847)**, VetoRing voluntarily adopts its technical practices (security by design, offline minimal permissions, SHA-256 checksums, signed releases, and private vulnerability reporting).
+
+---
+
 ## Documentation, Privacy & License
 
+- **Changelog:** [`CHANGELOG.md`](CHANGELOG.md)
 - **Localization & Weblate Guide:** [`docs/WEBLATE.md`](docs/WEBLATE.md)
 - **Privacy Policy:** [`PRIVACY.md`](PRIVACY.md) · [`https://vetoring.app/privacy`](https://vetoring.app/privacy)
 - **License:** [`LICENSE`](LICENSE) (GNU GPL-3.0)
