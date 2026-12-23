@@ -1,0 +1,2 @@
+- Updated target SDK to Android 16 (API 36) for Google Play compatibility.
+- Adopted standard numeric versionCode scheme (10002 for 1.0.2).

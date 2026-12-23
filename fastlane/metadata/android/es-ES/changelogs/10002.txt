@@ -1,0 +1,2 @@
+- Actualizado el nivel de API objetivo a Android 16 (API 36) para compatibilidad con Google Play.
+- Adoptado el esquema numérico estándar de versionCode (10002 para 1.0.2).
