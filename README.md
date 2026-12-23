@@ -94,11 +94,11 @@ If `keystore.properties` is not present in the root directory, Gradle still buil
 
 [![Translation Status](https://hosted.weblate.org/widget/vetoring/app/svg-badge.svg)](https://hosted.weblate.org/projects/vetoring/)
 
-Community translations are welcome! VetoRing uses [**Hosted Weblate**](https://hosted.weblate.org/projects/vetoring/) for continuous localization (see [`docs/WEBLATE.md`](docs/WEBLATE.md) for component setup and validation):
+Community translations are welcome! VetoRing uses [**Hosted Weblate**](https://hosted.weblate.org/projects/vetoring/) for continuous localization of the app UI and store listings (see [`docs/WEBLATE.md`](docs/WEBLATE.md) for component setup and validation):
 
-- **App UI strings:** `app/src/main/res/values/strings.xml` (English source), `app/src/main/res/values-<lang>/strings.xml`, and `app/src/main/res/xml/locales_config.xml`.
-- **Store metadata:** `fastlane/metadata/android/<locale>/` (`title.txt`, `short_description.txt`, `full_description.txt`, `changelogs/`).
-- **README translations:** `README.md` (English source) and `README.<locale>.md` at the repository root (for example, [`README.es-ES.md`](README.es-ES.md)).
+- **App UI strings (Weblate):** `app/src/main/res/values/strings.xml` (English source), `app/src/main/res/values-<lang>/strings.xml`, and `app/src/main/res/xml/locales_config.xml`.
+- **Store metadata (Weblate):** `fastlane/metadata/android/<locale>/` (`title.txt`, `short_description.txt`, `full_description.txt`, `changelogs/`).
+- **README translations (Git PRs):** `README.md` (English source) and `README.<locale>.md` at the repository root (for example, [`README.es-ES.md`](README.es-ES.md)).
 
 When translating, please keep wording **gender-neutral and inclusive** without assuming the user's gender.
 

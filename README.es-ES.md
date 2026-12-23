@@ -94,11 +94,11 @@ Si no existe `keystore.properties` en la raíz, Gradle compila igualmente artefa
 
 [![Estado de traducción](https://hosted.weblate.org/widget/vetoring/app/svg-badge.svg)](https://hosted.weblate.org/projects/vetoring/)
 
-Las traducciones comunitarias son bienvenidas. VetoRing utiliza [**Hosted Weblate**](https://hosted.weblate.org/projects/vetoring/) para su localización continua (consulta la guía de configuración y revisión en [`docs/WEBLATE.md`](docs/WEBLATE.md)):
+Las traducciones comunitarias son bienvenidas. VetoRing utiliza [**Hosted Weblate**](https://hosted.weblate.org/projects/vetoring/) para la localización continua de la app y las fichas de tienda (consulta la guía de configuración y revisión en [`docs/WEBLATE.md`](docs/WEBLATE.md)):
 
-- **Textos de la app:** `app/src/main/res/values/strings.xml` (base en inglés), `app/src/main/res/values-<idioma>/strings.xml` y `app/src/main/res/xml/locales_config.xml`.
-- **Metadatos de tienda:** `fastlane/metadata/android/<idioma>/` (`title.txt`, `short_description.txt`, `full_description.txt`, `changelogs/`).
-- **Traducciones del README:** `README.md` (base en inglés) y `README.<idioma>.md` en la raíz (por ejemplo, este archivo [`README.es-ES.md`](README.es-ES.md)).
+- **Textos de la app (Weblate):** `app/src/main/res/values/strings.xml` (base en inglés), `app/src/main/res/values-<idioma>/strings.xml` y `app/src/main/res/xml/locales_config.xml`.
+- **Metadatos de tienda (Weblate):** `fastlane/metadata/android/<idioma>/` (`title.txt`, `short_description.txt`, `full_description.txt`, `changelogs/`).
+- **Traducciones del README (vía Git / PR):** `README.md` (base en inglés) y `README.<idioma>.md` en la raíz (por ejemplo, este archivo [`README.es-ES.md`](README.es-ES.md)).
 
 Para mantener coherencia en toda la interfaz, redacta siempre en **lenguaje neutro, inclusivo y sin presuponer el género de la persona que usa el teléfono**.
 
